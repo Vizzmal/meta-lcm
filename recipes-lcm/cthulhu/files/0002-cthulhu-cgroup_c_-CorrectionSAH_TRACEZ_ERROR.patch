@@ -1,0 +1,13 @@
+diff --git a/src/cthulhu_cgroup.c b/src/cthulhu_cgroup.c
+index 6874de2..45c8943 100644
+--- a/src/cthulhu_cgroup.c
++++ b/src/cthulhu_cgroup.c
+@@ -131,7 +131,7 @@ static cgroup_layout_t cthulhu_cgroup_layout_get(void) {
+         s_cgroup_layout = cgroup_layout_hierarchic;
+         break;
+     default:
+-        SAH_TRACEZ_ERROR(ME, "Does not compute [0x%lx], assume hierarchic", fs.f_type);
++        SAH_TRACEZ_ERROR(ME, "Does not compute [0x%lx], assume hierarchic", (long unsigned int)fs.f_type);
+         s_cgroup_layout = cgroup_layout_hierarchic;
+         break;
+     }
