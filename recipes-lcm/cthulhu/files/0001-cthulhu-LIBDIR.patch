@@ -1,0 +1,21 @@
+diff --git a/src/makefile b/src/makefile
+index fac5095..fd10580 100644
+--- a/src/makefile
++++ b/src/makefile
+@@ -11,7 +11,6 @@ TARGET = $(OBJDIR)/$(COMPONENT).so
+ SRCDIR = $(shell pwd)
+ INCDIR_PRIV = $(SRCDIR)/../include_priv
+ INCDIRS = $(INCDIR_PRIV) $(INCDIR_LIBOCISPEC) $(if $(STAGINGDIR), $(STAGINGDIR)/include $(STAGINGDIR)/usr/include)
+-LIBDIR = $(if $(STAGINGDIR), -L$(STAGINGDIR)/lib -L$(STAGINGDIR)/usr/lib)
+ 
+ # files
+ SOURCES = $(wildcard $(SRCDIR)/*.c)
+@@ -39,7 +38,7 @@ CFLAGS_CTHULHU += $(CFLAGS_CTHULHU_ADAPTERS)
+ 
+ LDFLAGS += -fPIC
+ 
+-LDFLAGS_CTHULHU = $(LDFLAGS) $(LIBDIR) \
++LDFLAGS_CTHULHU = $(LDFLAGS) \
+            -shared \
+            -lamxc -lamxp -lamxd \
+            -lamxo -lamxm -lamxj -lyajl \

@@ -1,0 +1,21 @@
+diff --git a/src/Makefile b/src/Makefile
+index 1edd0d2..92ac744 100644
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -13,7 +13,6 @@ TARGET_SO = $(OBJDIR)/$(COMPONENT).so
+ SRCDIR = $(shell pwd)
+ INCDIR_PRIV = $(SRCDIR)/../include_priv
+ INCDIRS = $(INCDIR) $(INCDIR_PRIV) $(if $(STAGINGDIR), $(STAGINGDIR)/include)
+-LIBDIR = -L$(STAGINGDIR)/lib -L$(STAGINGDIR)/usr/lib
+ 
+ # files
+ SOURCES = $(wildcard $(SRCDIR)/*.c)
+@@ -35,7 +34,7 @@ else
+ 	CFLAGS += -Wstrict-prototypes -Wold-style-definition -Wnested-externs -std=c11
+ endif
+ 
+-LDFLAGS += $(LIBDIR) \
++LDFLAGS +=  \
+ 		-shared -fPIC \
+ 		-lamxc -lamxm \
+ 		-lamxb -lamxp \

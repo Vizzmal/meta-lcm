@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+# SPDX-FileCopyrightText: 2020 the Timingila contributors (see AUTHORS.md)
+# This code is subject to the terms of the BSD+Patent license.
+# See LICENSE file for more details.
+
+SUMMARY = "Prpl LCM application Timingila."
+DESCRIPTION = "Timingila is the embedded LCM agent that implements the Broadband Forum TR-181 (namely the SoftwareModules) and translates it to the respective underlying technology. Some refer to it as the DSM-core."
+
+LICENSE += "BSD-2-Clause-Patent"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=a705237d3056b8a8c89eb03485d722ce"
+
+SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/timingila.git;protocol=https;nobranch=1 \
+           file://0001-timingila-LIBDIR.patch"
+
+SRCREV = "v0.4.2"
+S = "${WORKDIR}/git"
+inherit pkgconfig config-prpl-lcm systemd
+
+COMPONENT = "timingila"
+
+DEPENDS += "libamxc"
+DEPENDS += "libamxp"
+DEPENDS += "libamxd"
+DEPENDS += "libamxo"
+DEPENDS += "libamxm"
+DEPENDS += "libsahtrace"
+
+RDEPENDS_${PN} += "libamxc"
+RDEPENDS_${PN} += "libamxp"
+RDEPENDS_${PN} += "libamxd"
+RDEPENDS_${PN} += "libamxo"
+RDEPENDS_${PN} += "libamxm"
+RDEPENDS_${PN} += "libsahtrace"
+
+EXTRA_OEMAKE += " CONFIG_SAH_SERVICES_TIMINGILA_INIT_ADAPTERS=y "
+EXTRA_OEMAKE += " CONFIG_SAH_SERVICES_TIMINGILA_ADAPTER_PACKAGER=/usr/lib/timingila-rlyeh/timingila-rlyeh.so "
+EXTRA_OEMAKE += " CONFIG_SAH_SERVICES_TIMINGILA_ADAPTER_CONTAINER=/usr/lib/timingila-cthulhu/timingila-cthulhu.so "
+
+FILES_${PN} += "/usr/lib/amx/timingila/timingila.so"
+
+do_compile() {
+  echo "build source code"
+  cd ${S}/src
+  make
+}
