@@ -1,0 +1,13 @@
+IMAGE_INSTALL_append += " amxrt "
+IMAGE_INSTALL_append += " cthulhu "
+IMAGE_INSTALL_append += " cthulhu-lxc "
+IMAGE_INSTALL_append += " libcthulhu "
+IMAGE_INSTALL_append += " librlyeh "
+IMAGE_INSTALL_append += " rlyeh "
+IMAGE_INSTALL_append += " timingila "
+IMAGE_INSTALL_append += " timingila-cthulhu "
+IMAGE_INSTALL_append += " timingila-rlyeh "
+IMAGE_INSTALL_append += " ubus "
+IMAGE_INSTALL_append += " mod-amxb-ubus "
+IMAGE_INSTALL_append += " mod-sahtrace "
+
