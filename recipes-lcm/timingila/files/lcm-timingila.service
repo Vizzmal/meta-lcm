@@ -1,0 +1,11 @@
+[Unit]
+Description=LCM Timingila
+After=lcm-cthulhu.service lcm-rlyeh.service network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/timingila -A -u ubus:/var/run/ubus.sock -B libamxb_ubus.so.0.0.0 -R Cthulhu -R Rlyeh
+
+[Install]
+WantedBy=multi-user.target
+

@@ -10,11 +10,13 @@ SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/cthulhu.git;protoco
            file://0001-cthulhu-LIBDIR.patch \
            file://0002-cthulhu-cgroup_c_-CorrectionSAH_TRACEZ_ERROR.patch \
            file://0003-cthulhu-extract-layer.patch \
-           file://0004-cthulhu-overlayFS.patch"
+           file://0004-cthulhu-overlayFS.patch \
+           file://lcm-cthulhu.service \
+           "
 
 SRCREV = "v0.18.2"
 S = "${WORKDIR}/git"
-inherit pkgconfig config-prpl-lcm
+inherit pkgconfig config-prpl-lcm systemd
 
 LICENSE += "BSD-2-Clause-Patent"
 LIC_FILES_CHKSUM += "file://LICENSE;md5=a705237d3056b8a8c89eb03485d722ce"
@@ -56,4 +58,12 @@ do_compile() {
   echo "build source code"
   cd ${S}/src
   make
+}
+
+SYSTEMD_AUTO_ENABLE = "enable"
+SYSTEMD_SERVICE_${PN} = "lcm-cthulhu.service"
+FILES_${PN} += "${systemd_unitdir}/system/lcm-cthulhu.service"
+
+do_install_append () {
+    install -D -m 0644 ${WORKDIR}/lcm-cthulhu.service ${D}${systemd_unitdir}/system/lcm-cthulhu.service
 }

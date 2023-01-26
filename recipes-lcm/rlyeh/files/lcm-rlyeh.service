@@ -1,0 +1,11 @@
+[Unit]
+Description=LCM Rlyeh
+After=ubusd.service network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/rlyeh -A -u ubus:/var/run/ubus.sock -B libamxb_ubus.so.0.0.0
+
+[Install]
+WantedBy=multi-user.target
+

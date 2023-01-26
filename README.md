@@ -1,5 +1,6 @@
 # meta-lcm
-External yocto layer for Prpl LCM components
+External yocto layer for Prpl LCM components.  
+Runs LCM components: cthulhu, rlyeh and timingila as systemd services.
 ### Dependencies
 This components in this layer depend on various Ambiorix libraries and components. These recipes are available in the meta-amx layer:
 * [meta-amx](https://gitlab.com/prpl-foundation/components/ambiorix/meta-amx)
