@@ -9,7 +9,8 @@ DESCRIPTION = "Cthulhu is a container manager that processes images that follow 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/cthulhu.git;protocol=https;nobranch=1 \
            file://0001-cthulhu-LIBDIR.patch \
            file://0002-cthulhu-cgroup_c_-CorrectionSAH_TRACEZ_ERROR.patch \
-           file://0003-cthulhu-extract-layer.patch"
+           file://0003-cthulhu-extract-layer.patch \
+           file://0004-cthulhu-overlayFS.patch"
 
 SRCREV = "v0.18.2"
 S = "${WORKDIR}/git"
