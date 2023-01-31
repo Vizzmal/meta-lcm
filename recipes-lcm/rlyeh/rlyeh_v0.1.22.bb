@@ -10,7 +10,9 @@ LICENSE += "BSD-2-Clause-Patent"
 LIC_FILES_CHKSUM += "file://LICENSE;md5=a705237d3056b8a8c89eb03485d722ce"
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/rlyeh.git;protocol=https;nobranch=1 \
-           file://0001-rlyeh-LIBDIR.patch"
+           file://0001-rlyeh-LIBDIR.patch \
+           file://lcm-rlyeh.service \
+           "
 
 SRCREV = "v0.1.22"
 S = "${WORKDIR}/git"
@@ -41,4 +43,12 @@ do_compile() {
   echo "build source code"
   cd ${S}/src
   make
+}
+
+SYSTEMD_AUTO_ENABLE = "enable"
+SYSTEMD_SERVICE_${PN} = "lcm-rlyeh.service"
+FILES_${PN} += "${systemd_unitdir}/system/lcm-rlyeh.service"
+
+do_install_append () {
+    install -D -m 0644 ${WORKDIR}/lcm-rlyeh.service ${D}${systemd_unitdir}/system/lcm-rlyeh.service
 }

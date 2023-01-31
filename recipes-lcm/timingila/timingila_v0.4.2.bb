@@ -10,7 +10,9 @@ LICENSE += "BSD-2-Clause-Patent"
 LIC_FILES_CHKSUM += "file://LICENSE;md5=a705237d3056b8a8c89eb03485d722ce"
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/timingila.git;protocol=https;nobranch=1 \
-           file://0001-timingila-LIBDIR.patch"
+           file://0001-timingila-LIBDIR.patch \
+           file://lcm-timingila.service \
+          "
 
 SRCREV = "v0.4.2"
 S = "${WORKDIR}/git"
@@ -42,4 +44,12 @@ do_compile() {
   echo "build source code"
   cd ${S}/src
   make
+}
+
+SYSTEMD_AUTO_ENABLE = "enable"
+SYSTEMD_SERVICE_${PN} = "lcm-timingila.service"
+FILES_${PN} += "${systemd_unitdir}/system/lcm-timingila.service"
+
+do_install_append () {
+    install -D -m 0644 ${WORKDIR}/lcm-timingila.service ${D}${systemd_unitdir}/system/lcm-timingila.service
 }
