@@ -14,6 +14,8 @@
 #include <strings.h>
 #include <time.h>
 #include <errno.h>
+#include <pthread.h>
+#include <unistd.h>
 
 #include <rbus.h>
 
@@ -128,13 +130,13 @@ static void LCM_Translate_Event(__attribute((unused)) rbusHandle_t handle, rbusE
             }
             case RBUS_INT64:  
             {
-                sprintf(num_str,"%lli",rbusValue_GetInt64(val));
+                sprintf(num_str,"%zi",rbusValue_GetInt64(val));
                 ptr = num_str;
                 break;
             }
             case RBUS_UINT64: 
             {
-                sprintf(num_str,"%llu",rbusValue_GetUInt64(val));
+                sprintf(num_str,"%zu",rbusValue_GetUInt64(val));
                 ptr = num_str;
                 break;
             }
@@ -959,17 +961,45 @@ static void LCM_RegisterDataModel(void)
     return;
 }
 
-static int LCM_VENDOR_Init(void)
-{
-    rbusError_t ec;
-    ec = rbus_open(&rbus_handle, "mock_usp_consumer");
-    if (ec != RBUS_ERROR_SUCCESS) 
+static bool CheckRbusProviderRunning(const char * path) {
+    bool is_running = false;
+    int numOfOutVals = 0;
+    rbusProperty_t outputVals = NULL;
+    const char *pInputParam[2] = {path, 0};
+
+    if (rbus_getExt(rbus_handle, 1, pInputParam, &numOfOutVals, &outputVals) == RBUS_ERROR_SUCCESS) 
     {
-        fprintf(stderr,"could not open bus\nreturned error %s\n",rbusError_ToString(ec));
-        abort(); //possibly an over-reaction, might leave sockets or ipc or etc in weird states
+        is_running = true;
+    }
+    rbusProperty_Release(outputVals);
+
+    return is_running;
+}
+
+static pthread_t init_thread;
+static bool stopped = false;
+void * DatamodelInitThread(__attribute((unused)) void * ptr)
+{
+    //wait for an rbus provider providing the tables in the data model to be up and running
+    const char * table_check [3]= 
+    {
+        DEV_SM_ROOT "ExecutionUnit.",
+        DEV_SM_ROOT "DeploymentUnit.",
+        DEV_SM_ROOT "ExecEnv."
+    } ;
+
+    for (int i = 0 ; i < 3; i ++)
+    {
+        while (!CheckRbusProviderRunning(table_check[i])) 
+        {
+            sleep(1);
+            if (stopped) //allow this to exit in the case where the provider is never started before the program is stopped
+            {
+                return NULL;
+            }
+        }
     }
     
-    LCM_RegisterDataModel();
 
     //get the number of tables from rbus and synchronise them here
     LCM_setupRbusTable(DEV_SM_ROOT "ExecutionUnit.");
@@ -979,17 +1009,39 @@ static int LCM_VENDOR_Init(void)
     //register all events in the top level provider (i.e. Events not in any tables)
     LCM_SubOrUnsubToAllEvents(DEV_SM_ROOT,true);
 
+    return NULL;
+}
+
+static int LCM_VENDOR_Init(void)
+{
+    rbusError_t ec;
+    ec = rbus_open(&rbus_handle, "usp_consumer");
+    if (ec != RBUS_ERROR_SUCCESS) 
+    {
+        fprintf(stderr,"could not open bus\nreturned error %s\n",rbusError_ToString(ec));
+        abort(); //possibly an over-reaction, might leave sockets or ipc or etc in weird states
+    }
+    
+    LCM_RegisterDataModel();
+
+    //spawn a thread to handle the rbus init. this allows the connection to be done without blocking any other vendor code
+    pthread_create(&init_thread,NULL,&DatamodelInitThread,NULL);
+
+    
+
     return USP_ERR_OK;
 }
 
 static int LCM_VENDOR_Start(void)
 {
-    // We should split our init into two (Init, Start)
     return USP_ERR_OK;
 }
 
 static int LCM_VENDOR_Stop(void)
 {
+    //stop the init thread if its still running
+    stopped = true;
+    pthread_join(init_thread,NULL);
     //close the rbus connection
     if (rbus_handle != NULL)
     {
