@@ -9,5 +9,6 @@ IMAGE_INSTALL_append += " timingila-cthulhu "
 IMAGE_INSTALL_append += " timingila-rlyeh "
 IMAGE_INSTALL_append += " ubus "
 IMAGE_INSTALL_append += " mod-amxb-ubus "
+IMAGE_INSTALL_append += " mod-amxb-rbus "
 IMAGE_INSTALL_append += " mod-sahtrace "
 
