@@ -130,13 +130,13 @@ static void LCM_Translate_Event(__attribute((unused)) rbusHandle_t handle, rbusE
             }
             case RBUS_INT64:  
             {
-                sprintf(num_str,"%zi",rbusValue_GetInt64(val));
+                sprintf(num_str,"%"PRIi64,rbusValue_GetInt64(val));
                 ptr = num_str;
                 break;
             }
             case RBUS_UINT64: 
             {
-                sprintf(num_str,"%zu",rbusValue_GetUInt64(val));
+                sprintf(num_str,"%"PRIu64,rbusValue_GetUInt64(val));
                 ptr = num_str;
                 break;
             }
