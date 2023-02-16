@@ -600,10 +600,18 @@ char * LCM_DeploymentUnit_Update_inputArgs[] =
 //Note that the callback may need to be specialized in for some functions, but doesn't for any of the currently implemented ones
 static void LCM_Generic_callback(rbusHandle_t handle,const char* method, rbusError_t err, rbusObject_t params)
 {
-    const int instance = rbusValue_GetInt32(rbusObject_GetValue(params,"uspasynchandle"));
-    const int ec = (err==RBUS_ERROR_SUCCESS) ? USP_ERR_OK : USP_ERR_COMMAND_FAILURE;
+    rbusValue_t usp_rbus_value = rbusObject_GetValue(params,"uspasynchandle");
+    if (usp_rbus_value != NULL)
+    {
+        const int instance = rbusValue_GetInt32(usp_rbus_value);
+        const int ec = (err==RBUS_ERROR_SUCCESS) ? USP_ERR_OK : USP_ERR_COMMAND_FAILURE;
 
-    USP_SIGNAL_OperationComplete(instance,ec,NULL,NULL);
+        USP_SIGNAL_OperationComplete(instance,ec,NULL,NULL);
+    } 
+    else 
+    {
+        fprintf(stderr,"no uspasynchandle in callback cannot call USP_SIGNAL_OperationComplete\n");
+    }
 }
 
 static int LCM_DeploymentUnit_Update(dm_req_t *req, kv_vector_t *in, int instance)
