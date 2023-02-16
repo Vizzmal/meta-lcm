@@ -1,0 +1,40 @@
+diff --git a/src/amxb_rbus_register.c b/src/amxb_rbus_register.c
+index 8178e75..15e9324 100644
+--- a/src/amxb_rbus_register.c
++++ b/src/amxb_rbus_register.c
+@@ -219,9 +219,11 @@ static void rbus_method_input_args_translate(rbusObject_t inParams, amxc_var_t *
+     rbusProperty_t property = rbusObject_GetProperties(inParams);
+     amxc_var_set_type(args, AMXC_VAR_ID_HTABLE);
+     while (property) {
+-        amxb_rbus_set_value(args,
+-                            rbusProperty_GetValue(property),
+-                            rbusProperty_GetName(property));
++        if (!strcmp(rbusProperty_GetName(property),"uspasynchandle") == 0) { //skip over setting uspasynchandle as an input to amx functions
++            amxb_rbus_set_value(args,
++                                rbusProperty_GetValue(property),
++                                rbusProperty_GetName(property));
++        }
+         property = rbusProperty_GetNext(property);
+     }
+ }
+@@ -303,6 +305,10 @@ static void * async_method_handler_thread(void * ptr) {
+         rbusValue_Release(value);
+     }
+ 
++    //usp async handle passthrough (needed to complete obuspa callback)
++    rbusValue_t usp_val = rbusObject_GetValue(function_data->inParams,"uspasynchandle");
++    if(usp_val!=NULL) { rbusObject_SetValue(outParams,"uspasynchandle",usp_val); }
++
+     rc = rbusMethod_SendAsyncResponse(function_data->asyncHandle, rc, outParams);
+     if(rc != RBUS_ERROR_SUCCESS) {
+         fprintf(stderr,"%s SendAsyncResponse rc:%i\n", function_data->methodName, rc);
+@@ -342,6 +348,9 @@ static rbusError_t amxb_rbus_method_handler(rbusHandle_t handle,
+         rc = amxb_rbus_invoke_function(obj_path, method_name, &args, &ret);
+         when_false(rc == RBUS_ERROR_SUCCESS, exit);
+ 
++        //usp async handle passthrough (needed to complete obuspa callback)
++        rbusValue_t usp_val = rbusObject_GetValue(inParams,"uspasynchandle");
++        if(usp_val!=NULL) { rbusObject_SetValue(outParams,"uspasynchandle",usp_val); }
+         rbusValue_Init(&value);  
+         amxb_rbus_set_retval(value, &ret, NULL);
+         rbusObject_SetValue(outParams, "value", value);
