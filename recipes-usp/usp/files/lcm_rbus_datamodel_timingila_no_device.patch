@@ -1,0 +1,151 @@
+#source: Consult.red
+#purpose: timingila does not prepend the tr181 data model with "Device." as per the datamodel definition
+#         this causes problems as usp requires the "Device." prefix to register, so this patch truncates
+#         the strings when passing them in an rbus context
+
+diff --git a/recipes-usp/usp/files/lcm_rbus_datamodel.c b/recipes-usp/usp/files/lcm_rbus_datamodel.c
+index 0f95bc3..ec06b0a 100644
+--- a/recipes-usp/usp/files/lcm_rbus_datamodel.c
++++ b/recipes-usp/usp/files/lcm_rbus_datamodel.c
+@@ -28,9 +28,15 @@
+ 
+ #define NUM_ELEM(x) (sizeof((x)) / sizeof((x)[0]))
+ #define DEV_SM_ROOT "Device.SoftwareModules."
++#define TIMINGILA_DEV_SM_ROOT "SoftwareModules."
++static char * offset_device_prefix(char * ptr) {
++    return ptr + (sizeof("Device.")-1);
++}
++
+ 
+ rbusHandle_t rbus_handle = NULL;
+ 
++
+ //forward decelerations
+ static int LCM_Async_rbus_translate(dm_req_t *req, kv_vector_t *in, int instance,char * extra_args [],rbusValueType_t arg_types [], int num_extra_args,void (*ptr)(rbusHandle_t ,const char* , rbusError_t , rbusObject_t));
+ static void LCM_Generic_callback(rbusHandle_t handle,const char* method, rbusError_t err, rbusObject_t params);
+@@ -220,7 +226,7 @@ static void LCM_SubOrUnsubToAllEvents(const char *name, bool subscribe)
+ static int Add_RbusTableRow(dm_req_t *req) 
+ {
+     uint32_t inst; //not used but address is used and can't be null
+-    PATH_APPEND_DOT(path_append_dot,req->path);
++    PATH_APPEND_DOT(path_append_dot,offset_device_prefix(req->path));
+     char * index = NULL;
+     if (req->inst->order > 0) 
+     {
+@@ -248,7 +254,7 @@ static int NotifyDelete_RbusTable(dm_req_t *req)  { return USP_ERR_OK;  }
+ static int Delete_RbusTableRow(dm_req_t *req) 
+ {
+     //req truncates the last '.' from the path which rbus expects to be there, so create a new var with it added back on
+-    PATH_APPEND_DOT(path_append_dot,req->path);
++    PATH_APPEND_DOT(path_append_dot,offset_device_prefix(req->path));
+     LCM_SubOrUnsubToAllEvents(path_append_dot,false);
+     rbusError_t error_code = rbusTable_removeRow(rbus_handle, path_append_dot );
+     if (error_code != RBUS_ERROR_SUCCESS)
+@@ -580,7 +586,7 @@ static int LCM_Async_rbus_translate(dm_req_t *req, kv_vector_t *in, int instance
+         }
+     }
+ 
+-    ec = rbusMethod_InvokeAsync(rbus_handle,req->path,in_params,ptr,0);
++    ec = rbusMethod_InvokeAsync(rbus_handle,offset_device_prefix(req->path),in_params,ptr,0);
+     if(ec!=RBUS_ERROR_SUCCESS) { return USP_ERR_COMMAND_FAILURE; }
+     
+     rbusObject_Release(in_params);
+@@ -635,7 +641,7 @@ static int GetStringRbus(dm_req_t *req, char *buf, int len)
+     const char * str = NULL;
+ 
+     rbusValue_Init(&value);
+-    err = GetRbusValue(req->path,&value);
++    err = GetRbusValue(offset_device_prefix(req->path),&value);
+     str = rbusValue_GetString(value, &rbus_len);
+     if (str !=NULL)
+     {
+@@ -660,7 +666,7 @@ static int GetInt32Rbus(dm_req_t *req, char *buf, int len)
+     int32_t int_val = 0;
+ 
+     rbusValue_Init(&value);
+-    err = GetRbusValue(req->path,&value);
++    err = GetRbusValue(offset_device_prefix(req->path),&value);
+     int_val = rbusValue_GetInt32(value);
+     sprintf(buf,"%i",int_val);
+     rbusValue_Release(value);
+@@ -674,7 +680,7 @@ static int GetBoolRbus(dm_req_t *req, char *buf, int len)
+     bool b = 0;
+ 
+     rbusValue_Init(&value);
+-    err = GetRbusValue(req->path,&value);
++    err = GetRbusValue(offset_device_prefix(req->path),&value);
+     b = rbusValue_GetBoolean(value);
+     sprintf(buf,"%s", b ? "True" : "False");
+     rbusValue_Release(value);
+@@ -713,12 +719,12 @@ static int SetBoolRbus (dm_req_t *req, char *in)
+     if (strcasecmp(in,"True") == 0)
+     {
+         rbusValue_SetBoolean(value,true);
+-        err = SetRbusValue(req->path,&value);
++        err = SetRbusValue(offset_device_prefix(req->path),&value);
+     }
+     else if (strcasecmp(in,"False") == 0)
+     {
+         rbusValue_SetBoolean(value,false);
+-        err = SetRbusValue(req->path,&value);
++        err = SetRbusValue(offset_device_prefix(req->path),&value);
+     }
+ 
+     rbusValue_Release(value);
+@@ -735,7 +741,7 @@ static int SetInt32Rbus(dm_req_t *req, char *in)
+     if (errno == 0)
+     {
+         rbusValue_SetInt32(value,int_val);
+-        err = SetRbusValue(req->path,&value);
++        err = SetRbusValue(offset_device_prefix(req->path),&value);
+     }
+ 
+     rbusValue_Release(value);
+@@ -756,7 +762,7 @@ static int SetStringRbus(dm_req_t *req, char *in)
+         
+     }
+     rbusValue_SetString(value,in);
+-    err = SetRbusValue(req->path,&value);
++    err = SetRbusValue(offset_device_prefix(req->path),&value);
+ 
+     rbusValue_Release(value);
+     return err;
+@@ -795,7 +801,7 @@ static int LCM_Generic_Method(char * Args[] , rbusValueType_t arg_types [] , int
+         }
+     }
+ 
+-    rc = rbusMethod_Invoke(rbus_handle,req->path,in_params,&out_params);
++    rc = rbusMethod_Invoke(rbus_handle,offset_device_prefix(req->path),in_params,&out_params);
+     rbusObject_Release(in_params);
+ 
+     if (rc == RBUS_ERROR_SUCCESS)
+@@ -991,9 +997,9 @@ void * DatamodelInitThread(__attribute((unused)) void * ptr)
+     //wait for an rbus provider providing the tables in the data model to be up and running
+     const char * table_check [3]= 
+     {
+-        DEV_SM_ROOT "ExecutionUnit.",
+-        DEV_SM_ROOT "DeploymentUnit.",
+-        DEV_SM_ROOT "ExecEnv."
++        TIMINGILA_DEV_SM_ROOT "ExecutionUnit.",
++        TIMINGILA_DEV_SM_ROOT "DeploymentUnit.",
++        TIMINGILA_DEV_SM_ROOT "ExecEnv."
+     } ;
+ 
+     for (int i = 0 ; i < 3; i ++)
+@@ -1010,12 +1016,12 @@ void * DatamodelInitThread(__attribute((unused)) void * ptr)
+     
+ 
+     //get the number of tables from rbus and synchronise them here
+-    LCM_setupRbusTable(DEV_SM_ROOT "ExecutionUnit.");
+-    LCM_setupRbusTable(DEV_SM_ROOT "DeploymentUnit.");
+-    LCM_setupRbusTable(DEV_SM_ROOT "ExecEnv.");
++    LCM_setupRbusTable(TIMINGILA_DEV_SM_ROOT "ExecutionUnit.");
++    LCM_setupRbusTable(TIMINGILA_DEV_SM_ROOT "DeploymentUnit.");
++    LCM_setupRbusTable(TIMINGILA_DEV_SM_ROOT "ExecEnv.");
+ 
+     //register all events in the top level provider (i.e. Events not in any tables)
+-    LCM_SubOrUnsubToAllEvents(DEV_SM_ROOT,true);
++    LCM_SubOrUnsubToAllEvents(TIMINGILA_DEV_SM_ROOT,true);
+ 
+     return NULL;
+ }
