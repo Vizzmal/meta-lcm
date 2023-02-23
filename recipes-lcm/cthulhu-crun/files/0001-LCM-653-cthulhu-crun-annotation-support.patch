@@ -1,0 +1,69 @@
+diff --git a/src/cthulhu_crun_oci.c b/src/cthulhu_crun_oci.c
+index 1cc2765..5b30afa 100644
+--- a/src/cthulhu_crun_oci.c
++++ b/src/cthulhu_crun_oci.c
+@@ -86,6 +86,10 @@ static const char group_path[] = "/etc/group";
+ 
+ static const char exposed_ports_annotation[] = "org.opencontainers.image.exposedPorts";
+ static const char stop_signal_annotation[] = "org.opencontainers.image.stopSignal";
++static const char created_annotation[] = "org.opencontainers.image.created";
++static const char author_annotation[] = "org.opencontainers.image.author";
++static const char architecture_annotation[] = "org.opencontainers.image.architecture";
++static const char os_annotation[] = "org.opencontainers.image.os";
+ 
+ static const char volume_mount_type[] = "tmpfs";
+ static const char volume_mount_source[] = "none";
+@@ -620,12 +624,17 @@ static int set_oci_runtime_annotations(
+     SAH_TRACEZ_INFO(CTHULHU_CRUN, "%s entered", __func__);
+ 
+     int rc = 1;
+-    size_t num_labels = amxc_htable_size(&cthulhu_cfg->labels);
+-    size_t num_exposed_ports = amxc_llist_size(&cthulhu_cfg->exposed_ports);
++    const size_t num_labels = amxc_htable_size(&cthulhu_cfg->labels);
++    const size_t num_exposed_ports = amxc_llist_size(&cthulhu_cfg->exposed_ports);
+     const char* stop_signal = cthulhu_cfg->stop_signal;
+-    size_t num_annotations = num_labels + 
+-                             ((num_exposed_ports > 0) ? 1 : 0) +
+-                             ((stop_signal != NULL) ? 1 : 0);
++    const size_t num_annotations = num_labels +
++        ((num_exposed_ports > 0) ? 1 : 0) +
++        ((cthulhu_cfg->created != NULL) ? 1 : 0) +
++        ((cthulhu_cfg->author != NULL) ? 1 : 0) +
++        ((cthulhu_cfg->architecture != NULL) ? 1 : 0) +
++        ((cthulhu_cfg->os != NULL) ? 1 : 0) +
++        ((stop_signal != NULL) ? 1 : 0);
++
+     int annotation_idx = 0;
+ 
+     free_json_map_string_string(config_schema->annotations);
+@@ -652,6 +661,30 @@ static int set_oci_runtime_annotations(
+             ++annotation_idx;
+         }
+ 
++        if (cthulhu_cfg->created != NULL) {
++            config_schema->annotations->keys[annotation_idx] = (char*)created_annotation;
++            config_schema->annotations->values[annotation_idx] = strdup(cthulhu_cfg->created);
++            annotation_idx++;
++        }
++
++        if (cthulhu_cfg->author != NULL) {
++            config_schema->annotations->keys[annotation_idx] = (char*)author_annotation;
++            config_schema->annotations->values[annotation_idx] = strdup(cthulhu_cfg->author);
++            annotation_idx++;
++        }
++
++        if (cthulhu_cfg->architecture != NULL) {
++            config_schema->annotations->keys[annotation_idx] = (char*)architecture_annotation;
++            config_schema->annotations->values[annotation_idx] = strdup(cthulhu_cfg->architecture);
++            annotation_idx++;
++        }
++
++        if (cthulhu_cfg->os != NULL) {
++            config_schema->annotations->keys[annotation_idx] = (char*)os_annotation;
++            config_schema->annotations->values[annotation_idx] = strdup(cthulhu_cfg->os);
++            annotation_idx++;
++        }
++
+         // Process stop signal
+         if (stop_signal != NULL) {
+             config_schema->annotations->keys[annotation_idx] = (char*)stop_signal_annotation;
