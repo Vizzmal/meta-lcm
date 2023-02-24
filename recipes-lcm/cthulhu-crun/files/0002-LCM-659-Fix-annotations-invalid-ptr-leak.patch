@@ -1,0 +1,140 @@
+From 7c714db289f5c26e1667bf6fbc58c34ce37f0b6f Mon Sep 17 00:00:00 2001
+From: Brayan Milczarek <brayan.milczarek@consult.red>
+Date: Tue, 21 Feb 2023 12:59:30 +0000
+Subject: [PATCH] LCM:659 Fix annotations invalid ptr leak
+
+Moved the operations for annotations to a temporary memory structure, so
+that the operations are not taking place on result pointer as this is
+dangerous if something goes wrong and does not give any fallback
+options.
+Since we now handle both images/bundles, removal of default annotations
+should only take place for images (default behaviour). If bundle is
+passed, we do not touch the annotations.
+In future this should be extended, as of current bundles are not having
+any restrictions on their configs imposed from software POV (e.g.
+currently we do not mutate the config, therefore we do not enforce
+rootless setup).
+---
+ src/cthulhu_crun_oci.c | 55 ++++++++++++++++++++++--------------------
+ 1 file changed, 29 insertions(+), 26 deletions(-)
+
+diff --git a/src/cthulhu_crun_oci.c b/src/cthulhu_crun_oci.c
+index 423269e..9b6d8b5 100644
+--- a/src/cthulhu_crun_oci.c
++++ b/src/cthulhu_crun_oci.c
+@@ -623,7 +623,6 @@ static int set_oci_runtime_annotations(
+ 
+     SAH_TRACEZ_INFO(CTHULHU_CRUN, "%s entered", __func__);
+ 
+-    int rc = 1;
+     const size_t num_labels = amxc_htable_size(&cthulhu_cfg->labels);
+     const size_t num_exposed_ports = amxc_llist_size(&cthulhu_cfg->exposed_ports);
+     const char* stop_signal = cthulhu_cfg->stop_signal;
+@@ -636,14 +635,17 @@ static int set_oci_runtime_annotations(
+         ((stop_signal != NULL) ? 1 : 0);
+ 
+     int annotation_idx = 0;
+-
+-    free_json_map_string_string(config_schema->annotations);
+     if (num_annotations > 0) {
+-        config_schema->annotations = malloc(sizeof(json_map_string_string));
+-        config_schema->annotations->keys = malloc(sizeof(char*) * num_annotations);
+-        config_schema->annotations->values = malloc(sizeof(char*) * num_annotations);
+-        config_schema->annotations->len = num_annotations;
+-
++        json_map_string_string *tmp_annotations = malloc(sizeof(json_map_string_string));
++        tmp_annotations->keys = malloc(sizeof(char*) * num_annotations);
++        tmp_annotations->values = malloc(sizeof(char*) * num_annotations);
++        if (!tmp_annotations || !tmp_annotations->keys || !tmp_annotations->values) {
++            SAH_TRACEZ_ERROR(CTHULHU_CRUN, "No memory available for annotations");
++            free(tmp_annotations->keys);
++            free(tmp_annotations->values);
++            free(tmp_annotations);
++            return -ENOMEM;
++        }
+         // Process exposed_ports
+         if (num_exposed_ports > 0) {
+             amxc_string_t exposed_ports;
+@@ -655,40 +657,40 @@ static int set_oci_runtime_annotations(
+                 amxc_string_appendf(&exposed_ports, "%s%s", del, entry);
+                 ++i;
+             }
+-            config_schema->annotations->keys[annotation_idx] = (char*)exposed_ports_annotation;
+-            config_schema->annotations->values[annotation_idx] = strdup(amxc_string_get(&exposed_ports, 0));
++            tmp_annotations->keys[annotation_idx] = strdup(exposed_ports_annotation);
++            tmp_annotations->values[annotation_idx] = strdup(amxc_string_get(&exposed_ports, 0));
+             amxc_string_clean(&exposed_ports);
+             ++annotation_idx;
+         }
+ 
+         if (cthulhu_cfg->created != NULL) {
+-            config_schema->annotations->keys[annotation_idx] = (char*)created_annotation;
+-            config_schema->annotations->values[annotation_idx] = strdup(cthulhu_cfg->created);
++            tmp_annotations->keys[annotation_idx] = strdup(created_annotation);
++            tmp_annotations->values[annotation_idx] = strdup(cthulhu_cfg->created);
+             annotation_idx++;
+         }
+ 
+         if (cthulhu_cfg->author != NULL) {
+-            config_schema->annotations->keys[annotation_idx] = (char*)author_annotation;
+-            config_schema->annotations->values[annotation_idx] = strdup(cthulhu_cfg->author);
++            tmp_annotations->keys[annotation_idx] = strdup(author_annotation);
++            tmp_annotations->values[annotation_idx] = strdup(cthulhu_cfg->author);
+             annotation_idx++;
+         }
+ 
+         if (cthulhu_cfg->architecture != NULL) {
+-            config_schema->annotations->keys[annotation_idx] = (char*)architecture_annotation;
+-            config_schema->annotations->values[annotation_idx] = strdup(cthulhu_cfg->architecture);
++            tmp_annotations->keys[annotation_idx] = strdup(architecture_annotation);
++            tmp_annotations->values[annotation_idx] = strdup(cthulhu_cfg->architecture);
+             annotation_idx++;
+         }
+ 
+         if (cthulhu_cfg->os != NULL) {
+-            config_schema->annotations->keys[annotation_idx] = (char*)os_annotation;
+-            config_schema->annotations->values[annotation_idx] = strdup(cthulhu_cfg->os);
++            tmp_annotations->keys[annotation_idx] = strdup(os_annotation);
++            tmp_annotations->values[annotation_idx] = strdup(cthulhu_cfg->os);
+             annotation_idx++;
+         }
+ 
+         // Process stop signal
+         if (stop_signal != NULL) {
+-            config_schema->annotations->keys[annotation_idx] = (char*)stop_signal_annotation;
+-            config_schema->annotations->values[annotation_idx] = strdup(stop_signal);
++            tmp_annotations->keys[annotation_idx] = strdup(stop_signal_annotation);
++            tmp_annotations->values[annotation_idx] = strdup(stop_signal);
+             annotation_idx++;
+         }
+ 
+@@ -697,19 +699,20 @@ static int set_oci_runtime_annotations(
+             amxc_htable_iterate(it, &(cthulhu_cfg->labels)) {
+                 const char *key = amxc_htable_it_get_key(it);
+                 amxc_var_t *value = amxc_var_from_htable_it(it);
+-                config_schema->annotations->keys[annotation_idx] = strdup(key);
+-                config_schema->annotations->values[annotation_idx] = strdup(amxc_var_get_const_cstring_t(value));
++                tmp_annotations->keys[annotation_idx] = strdup(key);
++                tmp_annotations->values[annotation_idx] = strdup(amxc_var_get_const_cstring_t(value));
+                 ++annotation_idx;
+             }
+         }
++        free_json_map_string_string(config_schema->annotations);
++        config_schema->annotations = tmp_annotations;
++        config_schema->annotations->len = num_annotations;
+     }
+ 
+     // Further annotations to be implemented once cthulhu_config_t has been extended
+ 
+-    rc = 0;
+-
+-    SAH_TRACEZ_INFO(CTHULHU_CRUN, "%s returned %d", __func__, rc);
+-    return rc;
++    SAH_TRACEZ_INFO(CTHULHU_CRUN, "%s returned 0", __func__);
++    return 0;
+ }
+ 
+ static int set_oci_runtime_volume_mounts(
+-- 
+2.25.1
+

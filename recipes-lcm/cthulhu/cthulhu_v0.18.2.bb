@@ -11,6 +11,7 @@ SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/cthulhu.git;protoco
            file://0002-cthulhu-cgroup_c_-CorrectionSAH_TRACEZ_ERROR.patch \
            file://0003-cthulhu-extract-layer.patch \
            file://0004-cthulhu-overlayFS.patch \
+           file://0005-LCM-653-cthulhu-annotation-support.patch \
            file://lcm-cthulhu.service \
            "
 
