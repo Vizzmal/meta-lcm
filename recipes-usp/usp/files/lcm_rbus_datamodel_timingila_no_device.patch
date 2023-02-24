@@ -1,12 +1,10 @@
-#source: Consult.red
-#purpose: timingila does not prepend the tr181 data model with "Device." as per the datamodel definition
-#         this causes problems as usp requires the "Device." prefix to register, so this patch truncates
-#         the strings when passing them in an rbus context
+#source: consult.red
+#purpose: timingila does not prepend the tr181 data model with "Device." as per the datamodel definition.
+#         As usp requires the "Device." prefix to register, so this patch truncates the strings when 
+#         passing them in an rbus context
 
-diff --git a/recipes-usp/usp/files/lcm_rbus_datamodel.c b/recipes-usp/usp/files/lcm_rbus_datamodel.c
-index 0f95bc3..ec06b0a 100644
---- a/recipes-usp/usp/files/lcm_rbus_datamodel.c
-+++ b/recipes-usp/usp/files/lcm_rbus_datamodel.c
+--- a/lcm_rbus_datamodel.c	2023-02-23 15:41:51.198000818 +0000
++++ b/lcm_rbus_datamodel.c	2023-02-23 15:42:16.134001565 +0000
 @@ -28,9 +28,15 @@
  
  #define NUM_ELEM(x) (sizeof((x)) / sizeof((x)[0]))
@@ -23,7 +21,7 @@ index 0f95bc3..ec06b0a 100644
  //forward decelerations
  static int LCM_Async_rbus_translate(dm_req_t *req, kv_vector_t *in, int instance,char * extra_args [],rbusValueType_t arg_types [], int num_extra_args,void (*ptr)(rbusHandle_t ,const char* , rbusError_t , rbusObject_t));
  static void LCM_Generic_callback(rbusHandle_t handle,const char* method, rbusError_t err, rbusObject_t params);
-@@ -220,7 +226,7 @@ static void LCM_SubOrUnsubToAllEvents(const char *name, bool subscribe)
+@@ -220,7 +226,7 @@
  static int Add_RbusTableRow(dm_req_t *req) 
  {
      uint32_t inst; //not used but address is used and can't be null
@@ -32,7 +30,7 @@ index 0f95bc3..ec06b0a 100644
      char * index = NULL;
      if (req->inst->order > 0) 
      {
-@@ -248,7 +254,7 @@ static int NotifyDelete_RbusTable(dm_req_t *req)  { return USP_ERR_OK;  }
+@@ -248,7 +254,7 @@
  static int Delete_RbusTableRow(dm_req_t *req) 
  {
      //req truncates the last '.' from the path which rbus expects to be there, so create a new var with it added back on
@@ -41,7 +39,7 @@ index 0f95bc3..ec06b0a 100644
      LCM_SubOrUnsubToAllEvents(path_append_dot,false);
      rbusError_t error_code = rbusTable_removeRow(rbus_handle, path_append_dot );
      if (error_code != RBUS_ERROR_SUCCESS)
-@@ -580,7 +586,7 @@ static int LCM_Async_rbus_translate(dm_req_t *req, kv_vector_t *in, int instance
+@@ -580,7 +586,7 @@
          }
      }
  
@@ -50,7 +48,7 @@ index 0f95bc3..ec06b0a 100644
      if(ec!=RBUS_ERROR_SUCCESS) { return USP_ERR_COMMAND_FAILURE; }
      
      rbusObject_Release(in_params);
-@@ -635,7 +641,7 @@ static int GetStringRbus(dm_req_t *req, char *buf, int len)
+@@ -635,7 +641,7 @@
      const char * str = NULL;
  
      rbusValue_Init(&value);
@@ -59,7 +57,7 @@ index 0f95bc3..ec06b0a 100644
      str = rbusValue_GetString(value, &rbus_len);
      if (str !=NULL)
      {
-@@ -660,7 +666,7 @@ static int GetInt32Rbus(dm_req_t *req, char *buf, int len)
+@@ -660,7 +666,7 @@
      int32_t int_val = 0;
  
      rbusValue_Init(&value);
@@ -68,7 +66,7 @@ index 0f95bc3..ec06b0a 100644
      int_val = rbusValue_GetInt32(value);
      sprintf(buf,"%i",int_val);
      rbusValue_Release(value);
-@@ -674,7 +680,7 @@ static int GetBoolRbus(dm_req_t *req, char *buf, int len)
+@@ -674,7 +680,7 @@
      bool b = 0;
  
      rbusValue_Init(&value);
@@ -77,7 +75,7 @@ index 0f95bc3..ec06b0a 100644
      b = rbusValue_GetBoolean(value);
      sprintf(buf,"%s", b ? "True" : "False");
      rbusValue_Release(value);
-@@ -713,12 +719,12 @@ static int SetBoolRbus (dm_req_t *req, char *in)
+@@ -713,12 +719,12 @@
      if (strcasecmp(in,"True") == 0)
      {
          rbusValue_SetBoolean(value,true);
@@ -92,7 +90,7 @@ index 0f95bc3..ec06b0a 100644
      }
  
      rbusValue_Release(value);
-@@ -735,7 +741,7 @@ static int SetInt32Rbus(dm_req_t *req, char *in)
+@@ -735,7 +741,7 @@
      if (errno == 0)
      {
          rbusValue_SetInt32(value,int_val);
@@ -101,7 +99,7 @@ index 0f95bc3..ec06b0a 100644
      }
  
      rbusValue_Release(value);
-@@ -756,7 +762,7 @@ static int SetStringRbus(dm_req_t *req, char *in)
+@@ -756,7 +762,7 @@
          
      }
      rbusValue_SetString(value,in);
@@ -110,7 +108,7 @@ index 0f95bc3..ec06b0a 100644
  
      rbusValue_Release(value);
      return err;
-@@ -795,7 +801,7 @@ static int LCM_Generic_Method(char * Args[] , rbusValueType_t arg_types [] , int
+@@ -795,7 +801,7 @@
          }
      }
  
@@ -119,7 +117,7 @@ index 0f95bc3..ec06b0a 100644
      rbusObject_Release(in_params);
  
      if (rc == RBUS_ERROR_SUCCESS)
-@@ -991,9 +997,9 @@ void * DatamodelInitThread(__attribute((unused)) void * ptr)
+@@ -991,16 +995,16 @@
      //wait for an rbus provider providing the tables in the data model to be up and running
      const char * table_check [3]= 
      {
@@ -132,7 +130,14 @@ index 0f95bc3..ec06b0a 100644
      } ;
  
      for (int i = 0 ; i < 3; i ++)
-@@ -1010,12 +1016,12 @@ void * DatamodelInitThread(__attribute((unused)) void * ptr)
+     {
+         while (!CheckRbusProviderRunning(table_check[i])) 
+         {
+             sleep(1);
+             if (stopped) //allow this to exit in the case where the provider is never started before the program is stopped
+             {
+                 return NULL;
+@@ -1010,12 +1014,12 @@
      
  
      //get the number of tables from rbus and synchronise them here
@@ -149,3 +154,4 @@ index 0f95bc3..ec06b0a 100644
  
      return NULL;
  }
+
