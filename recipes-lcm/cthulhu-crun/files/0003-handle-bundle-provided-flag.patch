@@ -1,0 +1,22 @@
+diff --git a/src/cthulhu_crun_create.c b/src/cthulhu_crun_create.c
+index ffd4826..fd41131 100644
+--- a/src/cthulhu_crun_create.c
++++ b/src/cthulhu_crun_create.c
+@@ -296,10 +296,13 @@ int cthulhu_crun_create(UNUSED const char* function_name, amxc_var_t* args, amxc
+         goto exit;
+     }
+ 
+-    rc = create_oci_runtime_config(cthulhu_cfg, bundle_rootfs_dir_name, bundle_config_filename, rootless, enable_open_networking);
+-    if (rc < 0) {
+-        SET_ERR("Failed to create bundle config '%s'", bundle_path);
+-        goto exit;
++    if (!cthulhu_cfg->bundle_provided) {
++        rc = create_oci_runtime_config(cthulhu_cfg, bundle_rootfs_dir_name, bundle_config_filename, rootless,
++                                       enable_open_networking);
++        if (rc < 0) {
++            SET_ERR("Failed to create bundle config '%s'", bundle_path);
++            goto exit;
++        }
+     }
+ 
+     rc = create_crun_container(cthulhu_cfg, &crun_ctx, &crun_err);

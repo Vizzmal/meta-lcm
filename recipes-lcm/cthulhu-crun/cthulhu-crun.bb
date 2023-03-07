@@ -3,7 +3,7 @@ SRC_URI = "git://gitlab.com/prpl-foundation/lcm/modules/cthulhu-crun.git;protoco
            file://0002-LCM-659-Fix-annotations-invalid-ptr-leak.patch \
           "
 
-SRCREV = "8c67f8d82cf7d6783cd5827a4758ff766ad56d43"
+SRCREV = "0c582ebd767e044f889da4fb7f940917ba596418"
 S = "${WORKDIR}/git"
 inherit pkgconfig
 
