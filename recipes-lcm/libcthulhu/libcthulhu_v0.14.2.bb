@@ -12,6 +12,8 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=a705237d3056b8a8c89eb03485d722ce"
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/libraries/libcthulhu.git;protocol=https;nobranch=1 \
            file://0001-cthulhu-LIBDIR.patch \
            file://0002-LCM-653-libcthulhu-annotation-support.patch \
+           ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', 'file://0003-LCM-627-libcthulhu-bundle-support.patch', '', d)} \
+           ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', 'file://0004-LCM-651-add-bundle_provided-flag-to-cthulu-config.patch', '', d)} \
           "
 
 SRCREV = "v0.14.2"

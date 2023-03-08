@@ -4,7 +4,7 @@ DESCRIPTION = "Celephais is a repository application for OCI bundles for use wit
 LICENSE += "BSD-2-Clause-Patent"
 LIC_FILES_CHKSUM += "file://LICENSE;md5=2b4b9871fa75f8b15d1c4c7129674b74"
 
-SRC_URI = "git://git@gitlab.com:prpl-foundation/lcm/applications/celephais.git;protocol=ssh;branch=master \
+SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/celephais.git;protocol=https;branch=master \
            file://celephais-setup.sh \
            file://celephais-lcm-start.sh"
 SRCREV = "f8a040b1ad6311d75761a437675c5b048512faf6"
@@ -21,6 +21,7 @@ DEPENDS += "libamxo"
 DEPENDS += "libamxm"
 DEPENDS += "libsahtrace"
 DEPENDS += "libcelephais"
+DEPENDS += "libarchive"
 
 RDEPENDS_${PN} += "libamxc"
 RDEPENDS_${PN} += "libamxp"
@@ -29,6 +30,7 @@ RDEPENDS_${PN} += "libamxo"
 RDEPENDS_${PN} += "libamxm"
 RDEPENDS_${PN} += "libsahtrace"
 RDEPENDS_${PN} += "libcelephais"
+RDEPENDS_${PN} += "libarchive"
 RDEPENDS_${PN} += "amxrt"
 RDEPENDS_${PN} += "bash"
 

@@ -11,6 +11,7 @@ LIC_FILES_CHKSUM += "file://LICENSE;md5=a705237d3056b8a8c89eb03485d722ce"
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/timingila.git;protocol=https;nobranch=1 \
            file://0001-timingila-LIBDIR.patch \
+           ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', 'file://0002-celephais-adapter.patch', '', d)} \
            file://lcm-timingila.service \
           "
 
