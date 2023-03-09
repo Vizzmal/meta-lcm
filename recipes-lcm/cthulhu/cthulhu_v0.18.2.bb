@@ -63,7 +63,7 @@ do_compile() {
   make
 }
 
-SYSTEMD_AUTO_ENABLE = "enable"
+SYSTEMD_AUTO_ENABLE = "${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', 'disable', 'enable', d)}"
 SYSTEMD_SERVICE_${PN} = "lcm-cthulhu.service"
 FILES_${PN} += "${systemd_unitdir}/system/lcm-cthulhu.service"
 
