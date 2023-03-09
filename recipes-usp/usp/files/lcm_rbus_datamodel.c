@@ -16,6 +16,7 @@
 #include <errno.h>
 #include <pthread.h>
 #include <unistd.h>
+#include <inttypes.h>
 
 #include <rbus.h>
 
