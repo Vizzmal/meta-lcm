@@ -9,9 +9,11 @@ DESCRIPTION = "Cthulhu is a container manager that processes images that follow 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/cthulhu.git;protocol=https;nobranch=1 \
            file://0001-cthulhu-LIBDIR.patch \
            file://0002-cthulhu-cgroup_c_-CorrectionSAH_TRACEZ_ERROR.patch \
-           file://0003-cthulhu-extract-layer.patch \
+           ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', '', 'file://0003-cthulhu-extract-layer.patch', d)} \
            file://0004-cthulhu-overlayFS.patch \
            file://0005-LCM-653-cthulhu-annotation-support.patch \
+           ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', 'file://0006-LCM-627-Cthulhu-bundle-support.patch', '', d)} \
+           ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', 'file://0007-LCM-651-set-bundle_provided-flag-when-using-bundles.patch', '', d)} \
            file://lcm-cthulhu.service \
            "
 
@@ -61,7 +63,7 @@ do_compile() {
   make
 }
 
-SYSTEMD_AUTO_ENABLE = "enable"
+SYSTEMD_AUTO_ENABLE = "${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', 'disable', 'enable', d)}"
 SYSTEMD_SERVICE_${PN} = "lcm-cthulhu.service"
 FILES_${PN} += "${systemd_unitdir}/system/lcm-cthulhu.service"
 

@@ -1,6 +1,7 @@
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/modules/cthulhu-crun.git;protocol=https;branch=master \
            file://0001-LCM-653-cthulhu-crun-annotation-support.patch \
            file://0002-LCM-659-Fix-annotations-invalid-ptr-leak.patch \
+           ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', 'file://0003-handle-bundle-provided-flag.patch', '', d)} \
           "
 
 SRCREV = "0c582ebd767e044f889da4fb7f940917ba596418"
