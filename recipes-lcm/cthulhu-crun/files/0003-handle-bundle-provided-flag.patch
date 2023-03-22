@@ -1,8 +1,36 @@
 diff --git a/src/cthulhu_crun_create.c b/src/cthulhu_crun_create.c
-index ffd4826..fd41131 100644
+index ffd4826..499e923 100644
 --- a/src/cthulhu_crun_create.c
 +++ b/src/cthulhu_crun_create.c
-@@ -296,10 +296,13 @@ int cthulhu_crun_create(UNUSED const char* function_name, amxc_var_t* args, amxc
+@@ -113,7 +113,7 @@ exit:
+     return write_length;
+ }
+ 
+-static int create_bundle_config(const char* bundle_path, bool rootless, libcrun_error_t* crun_err) {
++static int create_bundle_config(const char* bundle_path, bool rootless, bool use_bundles, libcrun_error_t* crun_err) {
+     int rc = -1;
+     FILE* bundle_config_file = NULL;
+     char bundle_config_path[PATH_MAX + sizeof(bundle_config_filename)];
+@@ -136,6 +136,11 @@ static int create_bundle_config(const char* bundle_path, bool rootless, libcrun_
+     if (access(bundle_config_path, F_OK) == 0) {
+         SAH_TRACEZ_INFO(CTHULHU_CRUN, "Default bundle config path already exists '%s'", bundle_config_path);
+     } else {
++        if (use_bundles) {
++            SAH_TRACEZ_ERROR(CTHULHU_CRUN, "Provided bundle does not contain config '%s'", bundle_config_path);
++            goto exit;
++        }
++
+         bundle_config_file = fopen(bundle_config_path, "w+");
+         if (bundle_config_file == NULL) {
+             SAH_TRACEZ_ERROR(CTHULHU_CRUN, "Failed to create file '%s'", bundle_config_path);
+@@ -290,16 +295,19 @@ int cthulhu_crun_create(UNUSED const char* function_name, amxc_var_t* args, amxc
+         }
+     }
+ 
+-    rc = create_bundle_config(bundle_path, rootless, &crun_err);
++    rc = create_bundle_config(bundle_path, rootless, cthulhu_cfg->bundle_provided, &crun_err);
+     if (rc < 0) {
+         SET_ERR("Failed to create default bundle config '%s'", bundle_path);
          goto exit;
      }
  
