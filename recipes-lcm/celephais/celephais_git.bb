@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM += "file://LICENSE;md5=2b4b9871fa75f8b15d1c4c7129674b74"
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/celephais.git;protocol=https;branch=master \
            file://celephais-setup.sh \
            file://celephais-lcm-start.sh"
-SRCREV = "f8a040b1ad6311d75761a437675c5b048512faf6"
+SRCREV = "52782df454e68dd4c0c52fd60b34453639bf5c34"
 S = "${WORKDIR}/git"
 
 inherit pkgconfig cmake
