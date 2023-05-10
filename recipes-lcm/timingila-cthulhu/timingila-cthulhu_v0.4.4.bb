@@ -7,12 +7,12 @@ SUMMARY = "Prpl LCM module timingila-cthulhu. Ubus Backend"
 DESCRIPTION = "timingila-cthulhu is the back end for Cthulhu which is the container manager that processes images that follow the OCI image spec, and creates containers for different container runtime engines, such as lxc and crun."
 
 LICENSE += "BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=a705237d3056b8a8c89eb03485d722ce"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/modules/timingila-cthulhu;protocol=https;nobranch=1 \
            file://0001-timingila-cthulhu-LIBDIR.patch"
 
-SRCREV = "v0.4.0"
+SRCREV = "v0.4.4"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-prpl-lcm
 

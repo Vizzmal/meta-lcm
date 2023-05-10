@@ -7,15 +7,15 @@ SUMMARY = "Prpl LCM application Timingila."
 DESCRIPTION = "Timingila is the embedded LCM agent that implements the Broadband Forum TR-181 (namely the SoftwareModules) and translates it to the respective underlying technology. Some refer to it as the DSM-core."
 
 LICENSE += "BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=a705237d3056b8a8c89eb03485d722ce"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
 
-SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/timingila.git;protocol=https;nobranch=1 \
+SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/timingila.git;protocol=https;branch=LCM-668-Timingila-Changes \
            file://0001-timingila-LIBDIR.patch \
            ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', 'file://0002-celephais-adapter.patch', '', d)} \
            file://lcm-timingila.service \
           "
 
-SRCREV = "v0.4.2"
+SRCREV = "f55c6cc03d2c4c189ce428bc8f5b089d069c0889"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-prpl-lcm systemd
 
@@ -34,6 +34,7 @@ RDEPENDS_${PN} += "libamxd"
 RDEPENDS_${PN} += "libamxo"
 RDEPENDS_${PN} += "libamxm"
 RDEPENDS_${PN} += "libsahtrace"
+RDEPENDS_${PN} += "mod-dmproxy"
 
 EXTRA_OEMAKE += " CONFIG_SAH_SERVICES_TIMINGILA_INIT_ADAPTERS=y "
 EXTRA_OEMAKE += " CONFIG_SAH_SERVICES_TIMINGILA_ADAPTER_PACKAGER=/usr/lib/timingila-rlyeh/timingila-rlyeh.so "

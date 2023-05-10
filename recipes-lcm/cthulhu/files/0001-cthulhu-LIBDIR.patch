@@ -6,7 +6,7 @@ index fac5095..fd10580 100644
  SRCDIR = $(shell pwd)
  INCDIR_PRIV = $(SRCDIR)/../include_priv
  INCDIRS = $(INCDIR_PRIV) $(INCDIR_LIBOCISPEC) $(if $(STAGINGDIR), $(STAGINGDIR)/include $(STAGINGDIR)/usr/include)
--LIBDIR = $(if $(STAGINGDIR), -L$(STAGINGDIR)/lib -L$(STAGINGDIR)/usr/lib)
+-STAGINGLIBDIR = $(if $(STAGINGDIR), -L$(STAGINGDIR)/lib -L$(STAGINGDIR)/usr/lib)
  
  # files
  SOURCES = $(wildcard $(SRCDIR)/*.c)
@@ -14,7 +14,7 @@ index fac5095..fd10580 100644
  
  LDFLAGS += -fPIC
  
--LDFLAGS_CTHULHU = $(LDFLAGS) $(LIBDIR) \
+-LDFLAGS_CTHULHU = $(LDFLAGS) $(STAGINGLIBDIR) \
 +LDFLAGS_CTHULHU = $(LDFLAGS) \
             -shared \
             -lamxc -lamxp -lamxd \

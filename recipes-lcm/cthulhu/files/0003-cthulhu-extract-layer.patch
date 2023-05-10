@@ -1,8 +1,8 @@
 diff --git a/src/cthulhu_archive.c b/src/cthulhu_archive.c
-index b500319..4feba76 100644
+index fc1cf6f..8863f68 100644
 --- a/src/cthulhu_archive.c
 +++ b/src/cthulhu_archive.c
-@@ -70,113 +70,6 @@
+@@ -70,112 +70,24 @@
  
  #define ME "cthulhu_archive"
  
@@ -35,7 +35,7 @@ index b500319..4feba76 100644
 -}
 -
 -// extract code borrowed from https://github.com/libarchive/libarchive/blob/master/examples/untar.c
--static int cthulhu_extract(const char* filename, const char* out_location) {
+ static int cthulhu_extract(const char* filename, const char* out_location) {
 -    struct archive* a = NULL;
 -    struct archive* ext = NULL;
 -    struct archive_entry* entry;
@@ -60,7 +60,14 @@ index b500319..4feba76 100644
 -
 -    if((filename != NULL) && (strcmp(filename, "-") == 0)) {
 -        filename = NULL;
--    }
++    char* cmd = NULL;
++    int res = -1;
++    int n = 0;
++    size_t size = 0;
++    n = snprintf(cmd, size, "/bin/tar xf %s -C %s", filename, out_location);
++    if(n < 0) {
++        SAH_TRACEZ_ERROR(ME, "Could not determine size of tar command");
+     }
 -    r = archive_read_open_filename(a, filename, 10240);
 -    if(r != 0) {
 -        SAH_TRACEZ_ERROR(ME, "archive_read_open_filename() error: %s", archive_error_string(a));
@@ -86,9 +93,10 @@ index b500319..4feba76 100644
 -        }
 -        r = archive_write_header(ext, entry);
 -        if(r != ARCHIVE_OK) {
--            SAH_TRACEZ_WARNING(ME,
--                               "archive_write_header() file: %s error: %s",
--                               out_path, archive_error_string(ext));
+-            SAH_TRACEZ_ERROR(ME,
+-                             "archive_write_header() file: %s error: %s",
+-                             out_path, archive_error_string(ext));
+-            goto exit;
 -        } else {
 -            cthulhu_copy_data(a, ext);
 -            r = archive_write_finish_entry(ext);
@@ -100,7 +108,10 @@ index b500319..4feba76 100644
 -        }
 -    }
 -    r = ARCHIVE_OK;
--
++    size = (size_t) n + 1;
++    cmd = (char*) malloc(size);
++    snprintf(cmd, size, "/bin/tar xf %s -C %s", filename, out_location);
+ 
 -exit:
 -    if(a) {
 -        archive_read_close(a);
@@ -111,123 +122,11 @@ index b500319..4feba76 100644
 -        archive_write_free(ext);
 -    }
 -    return r;
--}
--
- int cthulhu_extract_layer(image_spec_schema_content_descriptor* content,
-                           const char* storage_location,
-                           const char* layer_location) {
-@@ -210,13 +103,29 @@ int cthulhu_extract_layer(image_spec_schema_content_descriptor* content,
- 
-     cthulhu_mkdir(layer_dir->buffer, true);
- 
--    if(cthulhu_extract(digest_file->buffer, layer_dir->buffer) != 0) {
-+    {
-+      char* cmd = NULL;
-+      int res = -1;
-+      int n = 0;
-+      size_t size = 0;
-+      n = snprintf(cmd, size, "/bin/tar xf %s -C %s", digest_file->buffer, layer_dir->buffer);
-+      if(n < 0) {
-+          SAH_TRACEZ_ERROR(ME, "Could not determine size of dhcp command");
-+      }
-+      size = (size_t) n + 1;
-+      cmd = (char*) malloc(size);
-+      snprintf(cmd, size, "/bin/tar xf %s -C %s", digest_file->buffer, layer_dir->buffer);
-+      if( cthulhu_proc_wait(cmd, &res) < 0)
-+      {
-         SAH_TRACEZ_ERROR(ME,
-                          "Failed to extract %s to %s",
-                          digest_file->buffer, layer_dir->buffer);
-         // delete the created directory
-         cthulhu_rmdir(layer_dir->buffer);
-         goto exit;
-+      }
++    cthulhu_mkdir(out_location, true);
++    cthulhu_proc_wait(cmd, &res);
 +
-+      free(cmd);
-     }
++    free(cmd);
++    return res;
+ }
  
-     retval = 0;
-@@ -250,13 +159,29 @@ int cthulhu_extract_layer_to_rootfs(image_spec_schema_content_descriptor* conten
-     }
-     SAH_TRACEZ_INFO(ME, "Extracting layer %s", digest_file->buffer);
- 
--    if(cthulhu_extract(digest_file->buffer, rootfs) != 0) {
-+    {
-+      char* cmd = NULL;
-+      int res = -1;
-+      int n = 0;
-+      size_t size = 0;
-+      n = snprintf(cmd, size, "/bin/tar xf %s -C %s", digest_file->buffer, rootfs);
-+      if(n < 0) {
-+          SAH_TRACEZ_ERROR(ME, "Could not determine size of dhcp command");
-+      }
-+      size = (size_t) n + 1;
-+      cmd = (char*) malloc(size);
-+      snprintf(cmd, size, "/bin/tar xf %s -C %s", digest_file->buffer, rootfs);
-+      if( cthulhu_proc_wait(cmd, &res) < 0)
-+      {
-         SAH_TRACEZ_ERROR(ME,
-                          "Failed to extract %s to %s",
-                          digest_file->buffer, rootfs);
-         // delete the created directory
-         cthulhu_rmdir(rootfs);
-         goto exit;
-+      }
-+
-+      free(cmd);
-     }
- 
-     retval = 0;
-diff --git a/src/cthulhu_namespace.c b/src/cthulhu_namespace.c
-index 32bc21b..7003f84 100644
---- a/src/cthulhu_namespace.c
-+++ b/src/cthulhu_namespace.c
-@@ -84,7 +84,7 @@
- 
- #define ME "cthulhu_ns"
- 
--#define CLONE_STACK_SIZE 4096 // one page
-+#define CLONE_STACK_SIZE 1024*1024 // many pages
- static amxc_htable_t* ns_proc_data_table = NULL;
- 
- struct cthulhu_ns_data;
-diff --git a/src/cthulhu_overlayfs.c b/src/cthulhu_overlayfs.c
-index 6dd56f8..599c4a5 100644
---- a/src/cthulhu_overlayfs.c
-+++ b/src/cthulhu_overlayfs.c
-@@ -76,7 +76,6 @@
- #include <cthulhu/cthulhu_defines.h>
- #include <cthulhu/cthulhu_helpers.h>
- 
--
- #include "cthulhu_overlayfs.h"
- 
- #define ME "cthulhu_ovl"
-@@ -231,7 +230,7 @@ int cthulhu_overlayfs_create_rootfs(const char* ctr_id, const char* data_dir) {
-         SAH_TRACEZ_ERROR(ME, "Container [%s] does not have layers", ctr_id);
-         goto exit;
-     }
--    for(; i < layer_cnt; ++i) {
-+    for(i = layer_cnt; i >= 0; --i) {
-         amxd_object_for_each(instance, it, layers) {
-             amxd_object_t* layer = amxc_llist_it_get_data(it, amxd_object_t, it);
-             int index = amxd_object_get_int32_t(layer, CTHULHU_CONTAINER_LAYERS_INDEX, NULL);
-@@ -258,13 +257,11 @@ int cthulhu_overlayfs_create_rootfs(const char* ctr_id, const char* data_dir) {
-                     free(layer_dir);
-                     goto exit;
-                 }
--                switch(i) {
--                case 0:
--                    amxc_string_setf(&options, "lowerdir=%s", layer_dir);
--                    break;
--                default:
--                    amxc_string_appendf(&options, ":%s", layer_dir);
--                    break;
-+                if (i == layer_cnt-1) {
-+                   amxc_string_setf(&options, "lowerdir=%s", layer_dir);
-+                }
-+                else {
-+                   amxc_string_appendf(&options, ":%s", layer_dir);
-                 }
-                 free(layer_dir);
-                 break;
+ int cthulhu_extract_bundle(const char* bundle_name, const char* storage_location, const char* bundle_location) {

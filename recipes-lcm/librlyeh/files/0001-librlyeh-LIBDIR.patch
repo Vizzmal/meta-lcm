@@ -1,10 +1,10 @@
 diff --git a/src/makefile b/src/makefile
-index 28bb43e..f46b535 100644
+index 16f9b5c..fcda85f 100644
 --- a/src/makefile
 +++ b/src/makefile
-@@ -16,7 +16,6 @@ SRCDIR = .
- INCDIR_PUB = ../include
- INCDIR_PRIV = ../include_priv
+@@ -16,7 +16,6 @@ SRCDIR = $(shell pwd)
+ INCDIR_PUB = $(SRCDIR)/../include
+ INCDIR_PRIV = $(SRCDIR)/../include_priv
  INCDIRS = $(INCDIR_PUB) $(INCDIR_PRIV) $(if $(STAGINGDIR), $(STAGINGDIR)/include)
 -LIBDIR = $(if $(STAGINGDIR), -L$(STAGINGDIR)/lib -L$(STAGINGDIR)/usr/lib)
  

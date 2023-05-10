@@ -14,7 +14,7 @@ index 00d592e..42b6877 100644
  		-Wmissing-declarations -Wno-attributes \
  		-Wno-format-nonliteral \
  		-fPIC -g3 $(addprefix -I ,$(INCDIRS))
--LDFLAGS += $(LIBDIR) -shared -fPIC -lamxc
+-LDFLAGS += $(LIBDIR) -shared -fPIC -lamxc -locispec
 +LDFLAGS += -shared -fPIC -lamxc
  
  ifeq ($(CC_NAME),g++)
