@@ -654,7 +654,7 @@ static int GetStringRbus(dm_req_t *req, char *buf, int len)
     return err;
 }
 
-static int GetInt32Rbus(dm_req_t *req, char *buf, int len) 
+static int GetInt16Rbus(dm_req_t *req, char *buf, int len) 
 {
     rbusValue_t value = NULL;
     int err = -1;
@@ -662,7 +662,7 @@ static int GetInt32Rbus(dm_req_t *req, char *buf, int len)
 
     rbusValue_Init(&value);
     err = GetRbusValue(req->path,&value);
-    int_val = rbusValue_GetInt32(value);
+    int_val = rbusValue_GetInt16(value);
     sprintf(buf,"%i",int_val);
     rbusValue_Release(value);
     return err;
@@ -726,7 +726,7 @@ static int SetBoolRbus (dm_req_t *req, char *in)
     return err;
 }
 
-static int SetInt32Rbus(dm_req_t *req, char *in)
+static int SetInt16Rbus(dm_req_t *req, char *in)
 {
     rbusValue_t value = NULL;
     int err = -1;
@@ -940,8 +940,8 @@ static void LCM_RegisterDataModel(void)
     USP_REGISTER_VendorParam_ReadWrite(DEV_SM_ROOT "ExecEnv.{i}.Enable"          ,GetBoolRbus, SetBoolRbus,NULL,DM_BOOL);
     USP_REGISTER_VendorParam_ReadOnly (DEV_SM_ROOT "ExecEnv.{i}.Status"          ,GetStringRbus,DM_STRING);
     USP_REGISTER_VendorParam_ReadOnly (DEV_SM_ROOT "ExecEnv.{i}.Name"            ,GetStringRbus,DM_STRING);
-    USP_REGISTER_VendorParam_ReadWrite(DEV_SM_ROOT "ExecEnv.{i}.InitialRunLevel" ,GetInt32Rbus, SetInt32Rbus,NULL,DM_INT);
-    USP_REGISTER_VendorParam_ReadOnly (DEV_SM_ROOT "ExecEnv.{i}.CurrentRunLevel" ,GetInt32Rbus,DM_INT);
+    USP_REGISTER_VendorParam_ReadWrite(DEV_SM_ROOT "ExecEnv.{i}.InitialRunLevel" ,GetInt16Rbus, SetInt16Rbus,NULL,DM_INT);
+    USP_REGISTER_VendorParam_ReadOnly (DEV_SM_ROOT "ExecEnv.{i}.CurrentRunLevel" ,GetInt16Rbus,DM_INT);
 
     USP_REGISTER_SyncOperation    (DEV_SM_ROOT "ExecEnv.{i}.SetRunLevel()",LCM_ExecEnv_SetRunLevel);
     USP_REGISTER_OperationArguments(DEV_SM_ROOT "ExecEnv.{i}.SetRunLevel()",LCM_ExecEnv_SetRunLevel_inputArgs,NUM_ELEM(LCM_ExecEnv_SetRunLevel_inputArgs),NULL,0);
