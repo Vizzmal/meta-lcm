@@ -1,0 +1,11 @@
+Index: git/makefile.inc
+===================================================================
+--- git.orig/makefile.inc
++++ git/makefile.inc
+@@ -45,5 +45,6 @@ PROCMONDIR ?= $(PREFIX)lib/processmonito
+ 
+ # default config options
+ CONFIG_SAH_SERVICES_TIMINGILA_INIT_ORDER ?= 91
++CONFIG_SAH_SERVICES_TIMINGILA_INIT_ADAPTERS ?= y
+ CONFIG_SAH_SERVICES_TIMINGILA_ADAPTER_PACKAGER ?= /usr/lib/timingila-rlyeh/timingila-rlyeh.so
+ CONFIG_SAH_SERVICES_TIMINGILA_ADAPTER_CONTAINER ?= /usr/lib/timingila-cthulhu/timingila-cthulhu.so

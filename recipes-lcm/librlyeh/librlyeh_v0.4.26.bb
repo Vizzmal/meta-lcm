@@ -7,12 +7,12 @@ SUMMARY = "Library needed to support Prpl LCM rlyeh."
 DESCRIPTION = "This Rlyeh library contains functions and variables used by the Rlyeh application to pull OCI image specifications"
 
 LICENSE += "BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=a705237d3056b8a8c89eb03485d722ce"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/libraries/librlyeh.git;protocol=https;nobranch=1 \ 
-           file://0001-librlyeh-LIBDIR.patch"
+           "
 
-SRCREV = "v0.4.18"
+SRCREV = "v0.4.26"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-prpl-lcm
 

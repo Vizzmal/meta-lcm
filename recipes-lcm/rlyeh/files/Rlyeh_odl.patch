@@ -1,0 +1,13 @@
+Index: git/odl/rlyeh.odl
+===================================================================
+--- git.orig/odl/rlyeh.odl
++++ git/odl/rlyeh.odl
+@@ -21,7 +21,7 @@
+ 
+     sahtrace = {
+         type = "syslog",
+-        level = 200
++        level = 500
+     };
+ 
+     trace-zones = ["rlyeh_events", "rlyeh_notif",
