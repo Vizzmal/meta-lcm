@@ -7,22 +7,16 @@ SUMMARY = "Prpl LCM application cthulhu."
 DESCRIPTION = "Cthulhu is a container manager that processes images that follow the OCI image spec, and creates containers for different container runtime engines, such as lxc and crun."
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/cthulhu.git;protocol=https;nobranch=1 \
-           file://0001-cthulhu-LIBDIR.patch \
-           file://0002-cthulhu-cgroup_c_-CorrectionSAH_TRACEZ_ERROR.patch \
-           ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', '', 'file://0003-cthulhu-extract-layer.patch', d)} \
-           file://0004-cthulhu-overlayFS.patch \
-           file://0005-LCM-653-cthulhu-annotation-support.patch \
-           ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', 'file://0006-LCM-627-Cthulhu-bundle-support.patch', '', d)} \
-           ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', 'file://0007-LCM-651-set-bundle_provided-flag-when-using-bundles.patch', '', d)} \
            file://lcm-cthulhu.service \
+           file://Cthulhu_odl.patch \
            "
 
-SRCREV = "v0.18.2"
+SRCREV = "v0.21.0"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-prpl-lcm systemd
 
 LICENSE += "BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=a705237d3056b8a8c89eb03485d722ce"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
 
 DEPENDS += "libamxc" 
 DEPENDS += "libamxp"

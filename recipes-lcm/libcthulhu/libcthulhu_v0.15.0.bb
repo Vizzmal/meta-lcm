@@ -7,22 +7,19 @@ SUMMARY = "Library needed to support Prpl LCM cthulhu."
 DESCRIPTION = "The Cthulu library contains helper functions and variables that should be used to share information between the Cthulhu application and its modules."
 
 LICENSE += "BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=a705237d3056b8a8c89eb03485d722ce"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/libraries/libcthulhu.git;protocol=https;nobranch=1 \
-           file://0001-cthulhu-LIBDIR.patch \
-           file://0002-LCM-653-libcthulhu-annotation-support.patch \
-           ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', 'file://0003-LCM-627-libcthulhu-bundle-support.patch', '', d)} \
-           ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', 'file://0004-LCM-651-add-bundle_provided-flag-to-cthulu-config.patch', '', d)} \
-          "
+           "
 
-SRCREV = "v0.14.2"
+SRCREV = "v0.15.0"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-prpl-lcm
 
 COMPONENT = "libcthulhu"
 
 DEPENDS += "libamxc"
+DEPENDS += "libocispec"
 
 RDEPENDS_${PN} += "libamxc"
 

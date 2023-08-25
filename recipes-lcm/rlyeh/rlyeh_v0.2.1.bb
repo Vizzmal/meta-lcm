@@ -7,14 +7,16 @@ SUMMARY = "Prpl LCM application rlyeh."
 DESCRIPTION = "R'lyeh is the local repository which is used to store the manifests and blobs after they have been downloaded from the LCM Repository."
 
 LICENSE += "BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=a705237d3056b8a8c89eb03485d722ce"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
+
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/rlyeh.git;protocol=https;nobranch=1 \
            file://0001-rlyeh-LIBDIR.patch \
            file://lcm-rlyeh.service \
-           "
+           file://Rlyeh_odl.patch \
+             "
 
-SRCREV = "v0.1.22"
+SRCREV = "v0.2.1"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-prpl-lcm systemd
 

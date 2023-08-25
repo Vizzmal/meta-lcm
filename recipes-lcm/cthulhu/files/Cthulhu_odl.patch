@@ -1,0 +1,13 @@
+Index: git/odl/cthulhu.odl
+===================================================================
+--- git.orig/odl/cthulhu.odl
++++ git/odl/cthulhu.odl
+@@ -21,7 +21,7 @@
+ 
+     sahtrace = {
+     type = "syslog",
+-    level = 200
++    level = 500
+     };
+ 
+     trace-zones = {cthulhu_main = 500,

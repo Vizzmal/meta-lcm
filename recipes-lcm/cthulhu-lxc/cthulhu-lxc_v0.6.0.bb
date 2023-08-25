@@ -4,15 +4,16 @@
 # See LICENSE file for more details.
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/modules/cthulhu-lxc.git;protocol=https;nobranch=1 \
-           file://0001-cthulhu-lxc-LIBDIR.patch"
+           file://Revert_LCMFT-162_Add_HostObjects.patch \
+           " 
 
-SRCREV = "v0.4.1"
+SRCREV = "v0.6.0"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-prpl-lcm
 
 SUMMARY = "Cthulhu-lxc mod"
 LICENSE += "BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=a705237d3056b8a8c89eb03485d722ce"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
 
 COMPONENT = "cthulhu-lxc"
 

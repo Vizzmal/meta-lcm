@@ -1,12 +1,12 @@
 [Unit]
 Description=LCM Cthulhu
-After=ubusd.service network.target
+After=rbus.service network.target
 
 [Service]
 Type=simple
 ExecStartPre=/bin/sh -c 'echo 1 > /sys/fs/cgroup/memory/memory.use_hierarchy'
 ExecStartPre=/bin/sh -c 'echo 1 > /sys/fs/cgroup/cpuset/cgroup.clone_children'
-ExecStart=/usr/bin/cthulhu -A -u ubus:/var/run/ubus.sock -B libamxb_ubus.so.0.0.0
+ExecStart=/usr/bin/cthulhu -A -u rbus: -B mod-amxb-rbus.so
 
 [Install]
 WantedBy=multi-user.target

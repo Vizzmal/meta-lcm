@@ -1,0 +1,112 @@
+diff -Naur a/lcm_rbus_datamodel.c b/lcm_rbus_datamodel.c
+--- a/lcm_rbus_datamodel.c	2023-08-18 04:48:54.997416914 +0000
++++ b/lcm_rbus_datamodel.c	2023-08-22 13:08:24.886893044 +0000
+@@ -9,7 +9,7 @@
+ #include "vendor_defs.h"
+ #include "vendor_api.h"
+ #include "usp_api.h"
+-
++#include "dm_access.h"
+ #include <string.h>
+ #include <strings.h>
+ #include <time.h>
+@@ -671,7 +671,7 @@
+ {
+     rbusValue_t value = NULL;
+     int err = -1;
+-    int32_t int_val = 0;
++    int16_t int_val = 0;
+ 
+     rbusValue_Init(&value);
+     err = GetRbusValue(offset_device_prefix(req->path),&value);
+@@ -756,6 +756,7 @@
+     return err;
+ }
+ 
++
+ static int SetStringRbus(dm_req_t *req, char *in)
+ {
+     rbusValue_t value = NULL;
+@@ -909,9 +910,31 @@
+     USP_REGISTER_Param_NumEntries( 
+     DEV_SM_ROOT "ExecutionUnitNumberOfEntries",
+     DEV_SM_ROOT "ExecutionUnit.{i}");
+-
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecutionUnit.{i}.Alias", DM_ACCESS_PopulateAliasParam, DM_STRING);
+     USP_REGISTER_VendorParam_ReadWrite(DEV_SM_ROOT "ExecutionUnit.{i}.Name"             ,GetStringRbus, SetStringRbus,NULL,DM_STRING);
+     USP_REGISTER_VendorParam_ReadWrite(DEV_SM_ROOT "ExecutionUnit.{i}.Status"             ,GetStringRbus, SetStringRbus,NULL,DM_STRING);
++    //Additional parameters added to make the output from rbuscli and UspPa same
++    USP_REGISTER_VendorParam_ReadWrite(DEV_SM_ROOT "ExecutionUnit.{i}.AutoStart"          ,GetBoolRbus, SetBoolRbus,NULL,DM_BOOL);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecutionUnit.{i}.EUID"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecutionUnit.{i}.ExecEnvLabel"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecutionUnit.{i}.ExecutionFaultCode"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecutionUnit.{i}.ExecutionFaultMessage"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecutionUnit.{i}.Vendor"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecutionUnit.{i}.Version"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecutionUnit.{i}.Description"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecutionUnit.{i}.References"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecutionUnit.{i}.AssociatedProcessList"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecutionUnit.{i}.VendorLogList"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecutionUnit.{i}.VendorConfigList"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecutionUnit.{i}.ExecutionEnvRef"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly (DEV_SM_ROOT "ExecutionUnit.{i}.AllocatedDiskSpace",GetInt16Rbus,DM_INT);
++    USP_REGISTER_VendorParam_ReadOnly (DEV_SM_ROOT "ExecutionUnit.{i}.AllocatedMemory",GetInt16Rbus,DM_INT);
++    USP_REGISTER_VendorParam_ReadOnly (DEV_SM_ROOT "ExecutionUnit.{i}.AllocatedCPUPercent",GetInt16Rbus,DM_INT);
++    USP_REGISTER_VendorParam_ReadOnly (DEV_SM_ROOT "ExecutionUnit.{i}.AvailableDiskSpace",GetInt16Rbus,DM_INT);
++    USP_REGISTER_VendorParam_ReadOnly (DEV_SM_ROOT "ExecutionUnit.{i}.AvailableMemory",GetInt16Rbus,DM_INT);
++    USP_REGISTER_VendorParam_ReadOnly (DEV_SM_ROOT "ExecutionUnit.{i}.DiskSpaceInUse",GetInt16Rbus,DM_INT);
++    USP_REGISTER_VendorParam_ReadOnly (DEV_SM_ROOT "ExecutionUnit.{i}.MemoryInUse",GetInt16Rbus,DM_INT);
++    USP_REGISTER_VendorParam_ReadWrite(DEV_SM_ROOT "ExecutionUnit.{i}.RunLevel" ,GetInt16Rbus, SetInt16Rbus,NULL,DM_INT);
+     // SetRequestedState (RequestedState=Idle|Active)
+     USP_REGISTER_SyncOperation(DEV_SM_ROOT "ExecutionUnit.{i}.SetRequestedState()", LCM_ExecutionUnit_SetRequestedState);
+     USP_REGISTER_OperationArguments(DEV_SM_ROOT "ExecutionUnit.{i}.SetRequestedState()",
+@@ -927,10 +950,22 @@
+     USP_REGISTER_Param_NumEntries(
+     DEV_SM_ROOT "DeploymentUnitNumberOfEntries",
+     DEV_SM_ROOT "DeploymentUnit.{i}");
+-
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "DeploymentUnit.{i}.Alias", DM_ACCESS_PopulateAliasParam, DM_STRING);
+     USP_REGISTER_VendorParam_ReadWrite(DEV_SM_ROOT "DeploymentUnit.{i}.URL"     ,GetStringRbus, SetStringRbus,NULL,DM_STRING);
+     USP_REGISTER_VendorParam_ReadWrite(DEV_SM_ROOT "DeploymentUnit.{i}.Status"  ,GetStringRbus, SetStringRbus,NULL,DM_STRING);
+-
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "DeploymentUnit.{i}.UUID"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "DeploymentUnit.{i}.DUID"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "DeploymentUnit.{i}.Name"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "DeploymentUnit.{i}.Description"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "DeploymentUnit.{i}.Vendor"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "DeploymentUnit.{i}.Version"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "DeploymentUnit.{i}.VendorLogList"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "DeploymentUnit.{i}.VendorConfigList"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "DeploymentUnit.{i}.ExecutionUnitList"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "DeploymentUnit.{i}.Installed"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "DeploymentUnit.{i}.LastUpdate"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "DeploymentUnit.{i}.ExecutionEnvRef"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "DeploymentUnit.{i}.Resolved"          ,GetBoolRbus,DM_BOOL);
+ 
+     //must be registered after the table
+     USP_REGISTER_AsyncOperation    (DEV_SM_ROOT "DeploymentUnit.{i}.Uninstall()",LCM_DeploymentUnit_Uninstall,NULL);
+@@ -953,8 +988,24 @@
+     USP_REGISTER_VendorParam_ReadWrite(DEV_SM_ROOT "ExecEnv.{i}.Enable"          ,GetBoolRbus, SetBoolRbus,NULL,DM_BOOL);
+     USP_REGISTER_VendorParam_ReadOnly (DEV_SM_ROOT "ExecEnv.{i}.Status"          ,GetStringRbus,DM_STRING);
+     USP_REGISTER_VendorParam_ReadOnly (DEV_SM_ROOT "ExecEnv.{i}.Name"            ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecEnv.{i}.Alias", DM_ACCESS_PopulateAliasParam, DM_STRING);
+     USP_REGISTER_VendorParam_ReadWrite(DEV_SM_ROOT "ExecEnv.{i}.InitialRunLevel" ,GetInt16Rbus, SetInt16Rbus,NULL,DM_INT);
+     USP_REGISTER_VendorParam_ReadOnly (DEV_SM_ROOT "ExecEnv.{i}.CurrentRunLevel" ,GetInt16Rbus,DM_INT);
++    USP_REGISTER_VendorParam_ReadWrite(DEV_SM_ROOT "ExecEnv.{i}.InitialExecutionUnitRunLevel" ,GetInt16Rbus, SetInt16Rbus,NULL,DM_INT);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecEnv.{i}.Type"            ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecEnv.{i}.Vendor"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecEnv.{i}.Version"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecEnv.{i}.AvailableDiskSpace"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecEnv.{i}.AvailableMemory"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecEnv.{i}.ActiveExecutionUnits"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecEnv.{i}.ProcessorRefList"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecEnv.{i}.ParentExecEnv"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecEnv.{i}.RestartReason"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecEnv.{i}.Description"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly(DEV_SM_ROOT "ExecEnv.{i}.CreatedAt"          ,GetStringRbus,DM_STRING);
++    USP_REGISTER_VendorParam_ReadOnly (DEV_SM_ROOT "ExecEnv.{i}.AllocatedDiskSpace",GetInt16Rbus,DM_INT);
++    USP_REGISTER_VendorParam_ReadOnly (DEV_SM_ROOT "ExecEnv.{i}.AllocatedMemory",GetInt16Rbus,DM_INT);
++    USP_REGISTER_VendorParam_ReadOnly (DEV_SM_ROOT "ExecEnv.{i}.AllocatedCPUPercent",GetInt16Rbus,DM_INT);
+ 
+     USP_REGISTER_SyncOperation    (DEV_SM_ROOT "ExecEnv.{i}.SetRunLevel()",LCM_ExecEnv_SetRunLevel);
+     USP_REGISTER_OperationArguments(DEV_SM_ROOT "ExecEnv.{i}.SetRunLevel()",LCM_ExecEnv_SetRunLevel_inputArgs,NUM_ELEM(LCM_ExecEnv_SetRunLevel_inputArgs),NULL,0);
