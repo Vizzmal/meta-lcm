@@ -156,11 +156,14 @@ static void LCM_Translate_Event(__attribute((unused)) rbusHandle_t handle, rbusE
             case RBUS_DATETIME:
             {
                 const rbusDateTime_t * tmp = rbusValue_GetTime(val);
+                struct tm tmptime;
+                rbusValue_UnMarshallRBUStoTM(&tmptime, (rbusDateTime_t*) tmp); // Casting away const is a necessary evil here. It won't be required in later RBUS versions
+
                 if (tmp != NULL) 
                 {
                     //format time to a string ( as USP event args in obuspa are all char *) according to iso 8601
                     //re-use the num_str buffer, max size of this string should also be 20(1970-01-01T00:00:00Z)+1(null), so its fine.
-		    strftime(num_str, sizeof(num_str), "%Y-%m-%dT%H:%M:%SZ", (const struct tm *)&tmp->m_time);
+                    strftime(num_str, sizeof(num_str), "%Y-%m-%dT%H:%M:%SZ", &tmptime);
                     ptr = num_str;
                 }
                 break;
