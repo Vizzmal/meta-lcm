@@ -3,9 +3,9 @@ LICENSE = "LGPLv2.1 & GPLv2"
 LIC_FILES_CHKSUM = "file://COPYING;md5=b234ee4d69f5fce4486a80fdaf4a4263 \
                     file://COPYING.libcrun;md5=4fbd65380cdd255951079008b364516c"
 
-SRC_URI = "git://github.com/containers/crun.git;protocol=http;nobranch=1 \
-           file://0001-Add-libcrun-get-version.patch"
-
+SRC_URI = "gitsm://github.com/containers/crun;branch=main \
+           file://0001-Add-libcrun-get-version.patch \
+          "
 
 SRCREV = "1.6"
 
