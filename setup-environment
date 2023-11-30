@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#set -x
+
+# pass through the original setup-environments call and just add our layers in after
+source $@
+
+grep -q "meta-amx" conf/bblayers.conf || echo 'BBLAYERS =+ "${RDKROOT}/meta-amx"' >> conf/bblayers.conf
+grep -q "meta-lcm" conf/bblayers.conf || echo 'BBLAYERS =+ "${RDKROOT}/meta-lcm"' >> conf/bblayers.conf
