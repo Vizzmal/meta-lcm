@@ -4,7 +4,7 @@ After=rbus.service lcm-cthulhu.service lcm-rlyeh.service network.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/timingila -A -u rbus: -B mod-amxb-rbus.so -R Cthulhu -R Rlyeh
+ExecStart=/usr/bin/timingila -A -u rbus: -B /usr/bin/mods/amxb/mod-amxb-rbus.so -R Cthulhu -R Rlyeh
 
 [Install]
 WantedBy=multi-user.target
