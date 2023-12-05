@@ -4,7 +4,7 @@ After=rbus.service lcm-cthulhu.service
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/rlyeh -A -u rbus: -B mod-amxb-rbus.so
+ExecStart=/usr/bin/rlyeh -A -u rbus: -B /usr/bin/mods/amxb/mod-amxb-rbus.so
 
 [Install]
 WantedBy=multi-user.target

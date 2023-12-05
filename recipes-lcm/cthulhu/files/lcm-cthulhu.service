@@ -6,7 +6,7 @@ After=rbus.service network.target
 Type=simple
 ExecStartPre=/bin/sh -c 'echo 1 > /sys/fs/cgroup/memory/memory.use_hierarchy'
 ExecStartPre=/bin/sh -c 'echo 1 > /sys/fs/cgroup/cpuset/cgroup.clone_children'
-ExecStart=/usr/bin/cthulhu -A -u rbus: -B mod-amxb-rbus.so
+ExecStart=/usr/bin/cthulhu -A -u rbus: -B /usr/bin/mods/amxb/mod-amxb-rbus.so
 
 [Install]
 WantedBy=multi-user.target
