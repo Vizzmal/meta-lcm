@@ -1,0 +1,112 @@
+diff --git a/config/default.conf b/config/default.conf
+index ec94a8f..acc59c1 100644
+--- a/config/default.conf
++++ b/config/default.conf
+@@ -13,7 +13,7 @@ lxc.tty.max = 4
+ lxc.mount.auto = cgroup:mixed proc:mixed sys:mixed
+ 
+ # create default devices
+-lxc.autodev = 1
++#lxc.autodev = 1
+ 
+ # Blacklist some syscalls which are not safe in privileged
+ # containers
+diff --git a/src/cthulhu_lxc_main.c b/src/cthulhu_lxc_main.c
+index 944710a..d37c81a 100644
+--- a/src/cthulhu_lxc_main.c
++++ b/src/cthulhu_lxc_main.c
+@@ -398,12 +398,12 @@ static int lxc_start(UNUSED const char* function_name, amxc_var_t* args, amxc_va
+     const char* ctr_id = NULL;
+     char* exec_cmd = NULL;
+     amxc_var_t* data_var = NULL;
+-    char* config_file_name = NULL;
++    //char* config_file_name = NULL;
+     const cthulhu_ctr_start_data_t* start_data = NULL;
+     amxc_string_t exec_cmd_str;
+     amxc_string_init(&exec_cmd_str, 0);
+-    amxc_string_t devices_filename;
+-    amxc_string_init(&devices_filename, 0);
++    //amxc_string_t devices_filename;
++    //amxc_string_init(&devices_filename, 0);
+     char buffer[1024];
+ 
+     exec_cmd = (char*) calloc(1, PATH_MAX);
+@@ -452,10 +452,10 @@ static int lxc_start(UNUSED const char* function_name, amxc_var_t* args, amxc_va
+         rc = 0;
+         goto exit;
+     }
+-    if((config_file_name = c->config_file_name(c)) == NULL) {
+-        SET_ERR("Container '%s' could not get config file name", ctr_id);
+-        goto exit;
+-    }
++    //if((config_file_name = c->config_file_name(c)) == NULL) {
++    //    SET_ERR("Container '%s' could not get config file name", ctr_id);
++    //    goto exit;
++    //}
+     if(data_var) {
+         // mount points
+         c->clear_config_item(c, "lxc.mount.entry");
+@@ -482,19 +482,21 @@ static int lxc_start(UNUSED const char* function_name, amxc_var_t* args, amxc_va
+             if(!string_is_empty(mount_data->options)) {
+                 amxc_string_appendf(&options, "%s", mount_data->options);
+             } else {
+-                amxc_string_appendf(&options, "bind");
+-            }
+-            if(amxc_string_search(&options, "create=", 0) == -1) {
+-                if(mount_data->type && (strcmp(mount_data->type, "tmpfs") == 0)) {
+-                    amxc_string_appendf(&options, ",create=dir");
+-                } else if(cthulhu_isdir(mount_data->source)) {
+-                    amxc_string_appendf(&options, ",create=dir");
+-                } else if(cthulhu_isfile(mount_data->source) || cthulhu_issocket(mount_data->source)) {
+-                    amxc_string_appendf(&options, ",create=file");
+-                } else {
+-                    SAH_TRACEZ_WARNING(ME, "Source is not a file or directory [%s]", mount_data->source);
+-                }
++		bool src_is_dir = cthulhu_isdir(mount_data->source);
++		amxc_string_appendf(&options, "bind,create=%s", src_is_dir ? "dir" : "file");
++                //amxc_string_appendf(&options, "bind");
+             }
++            //if(amxc_string_search(&options, "create=", 0) == -1) {
++            //    if(mount_data->type && (strcmp(mount_data->type, "tmpfs") == 0)) {
++            //        amxc_string_appendf(&options, ",create=dir");
++            //    } else if(cthulhu_isdir(mount_data->source)) {
++            //        amxc_string_appendf(&options, ",create=dir");
++            //    } else if(cthulhu_isfile(mount_data->source) || cthulhu_issocket(mount_data->source)) {
++            //        amxc_string_appendf(&options, ",create=file");
++            //    } else {
++            //        SAH_TRACEZ_WARNING(ME, "Source is not a file or directory [%s]", mount_data->source);
++            //    }
++            //}
+             snprintf(buffer, sizeof(buffer) - 1, "%s %s %s %s 0 0",
+                      mount_data->source, destination, type.buffer, options.buffer);
+             amxc_string_clean(&type);
+@@ -503,7 +505,8 @@ static int lxc_start(UNUSED const char* function_name, amxc_var_t* args, amxc_va
+                 SAH_TRACEZ_INFO(ME, "could not set lxc mount %s", buffer);
+             }
+         }
+-
++	
++#if 0
+         // devices
+         c->clear_config_item(c, "lxc.hook.autodev");
+         char* cfg_dir = dirname(config_file_name);
+@@ -535,6 +538,7 @@ static int lxc_start(UNUSED const char* function_name, amxc_var_t* args, amxc_va
+         if(!c->set_config_item(c, "lxc.hook.autodev", devices_filename.buffer)) {
+             SAH_TRACEZ_INFO(ME, "could not set config flag lxc.hook.autodev");
+         }
++#endif
+ 
+         // sandbox data
+         cthulhu_sb_data_t* sb_data = start_data->sb_data;
+@@ -566,9 +570,9 @@ static int lxc_start(UNUSED const char* function_name, amxc_var_t* args, amxc_va
+     rc = 0;
+ exit:
+     free(exec_cmd);
+-    free(config_file_name);
++    //free(config_file_name);
+     amxc_string_clean(&exec_cmd_str);
+-    amxc_string_clean(&devices_filename);
++    //amxc_string_clean(&devices_filename);
+     if(c) {
+         lxc_container_put(c);
+     }
