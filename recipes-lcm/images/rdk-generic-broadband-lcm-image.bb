@@ -3,6 +3,7 @@ require recipes-core/images/rdk-generic-broadband-image.bb
 SUMMARY = "A console-only image for the RDK-B yocto build with prpl LCM"
 
 require conf/lcm.inc
+require conf/lcm-v1.5.inc
 
 SYSTEMD_TOOLS = "systemd-analyze systemd-bootchart"
 

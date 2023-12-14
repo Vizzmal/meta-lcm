@@ -28,3 +28,5 @@ PREFFERED_VERSION_libcthulhu = "v0.25.1"
 PREFFERED_VERSION_librlyeh = "v1.1.2"
 PREFFERED_VERSION_liblcm = "v0.1.6"
 
+IMAGE_INSTALL_append = " cthulhu-networking cthulhu-dhcpc "
+
