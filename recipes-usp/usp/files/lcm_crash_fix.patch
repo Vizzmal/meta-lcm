@@ -1,0 +1,15 @@
+#Purpose: To fix LCM modules crash when UspPa fails to start. In crash analysis, it was observed that,
+#         when UspPa tries to restart after 30 seconds, it tries to subscribe to Device.SoftwareModules.NetworkConfig
+#         hence creashing LCM modules.
+diff -Naur a/lcm_rbus_datamodel.c b/lcm_rbus_datamodel.c
+--- a/lcm_rbus_datamodel.c	2023-12-18 09:58:50.875127830 +0000
++++ b/lcm_rbus_datamodel.c	2023-12-18 09:59:24.871094678 +0000
+@@ -1080,7 +1080,7 @@
+     LCM_setupRbusTable(TIMINGILA_DEV_SM_ROOT "ExecEnv.");
+ 
+     //register all events in the top level provider (i.e. Events not in any tables)
+-    LCM_SubOrUnsubToAllEvents(TIMINGILA_DEV_SM_ROOT,true);
++    //LCM_SubOrUnsubToAllEvents(TIMINGILA_DEV_SM_ROOT,true);
+ 
+     return NULL;
+ }
