@@ -1,0 +1,61 @@
+Index: git/odl/cthulhu.odl
+===================================================================
+--- git.orig/odl/cthulhu.odl
++++ git/odl/cthulhu.odl
+@@ -64,7 +64,7 @@
+         dm-defaults = "defaults.d/",
+         dm-save = true,
+         dm-save-on-changed = true,
+-        dm-save-delay = 1000,
++        dm-save-delay = 5000,
+         directory = "${storage-path}/odl"
+     };
+ }
+Index: git/src/cthulhu_ctr_rpc.c
+===================================================================
+--- git.orig/src/cthulhu_ctr_rpc.c
++++ git/src/cthulhu_ctr_rpc.c
+@@ -61,6 +61,7 @@
+ #include <string.h>
+ #include <dirent.h>
+ #include <sys/stat.h>
++#include <pthread.h>
+ #include <errno.h>
+
+ #include "cthulhu_priv.h"
+@@ -1353,6 +1354,15 @@ int cthulhu_update_containers(void) {
+     amxd_trans_t trans;
+     amxd_status_t status = amxd_status_ok;
+
++    static int initial = 0;
++    static pthread_mutex_t invoke_mutex;
++    if(!initial) {
++           pthread_mutex_init(&invoke_mutex, NULL);
++           initial = 1;
++    }
++
++    pthread_mutex_lock(&invoke_mutex);
++
+     amxc_var_init(&args);
+     amxc_var_init(&ret);
+
+@@ -1451,6 +1461,7 @@ exit:
+     }
+     amxc_var_clean(&args);
+     amxc_var_clean(&ret);
++    pthread_mutex_unlock(&invoke_mutex);
+     return res;
+ }
+
+Index: git/src/cthulhu_main.c
+===================================================================
+--- git.orig/src/cthulhu_main.c
++++ git/src/cthulhu_main.c
+@@ -66,7 +66,8 @@
+ static cthulhu_app_t app;
+
+ bool cthulhu_is_on_main_thread(void) {
+-    return app.main_thread_id == pthread_self();
++    //return app.main_thread_id == pthread_self();
++    return 1;
+ }

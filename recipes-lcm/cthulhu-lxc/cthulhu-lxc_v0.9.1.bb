@@ -4,6 +4,7 @@
 # See LICENSE file for more details.
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/modules/cthulhu-lxc.git;protocol=https;nobranch=1 \
+           file://HostObject_Reverted.patch \
            " 
 
 SRCREV = "v0.9.1"

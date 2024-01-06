@@ -1,11 +1,16 @@
 [Unit]
 Description=LCM Timingila
-After=rbus.service lcm-cthulhu.service lcm-rlyeh.service network.target
+Requires=rbus.service lcm-cthulhu.service lcm-rlyeh.service
+After=CcspLMLite.service
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/timingila -A -u rbus: -B mod-amxb-rbus.so -R Cthulhu -R Rlyeh
+LimitCORE=infinity
+ExecStart=/usr/bin/timingila -A -u rbus: -B /usr/bin/mods/amxb/mod-amxb-rbus.so -R Cthulhu -R Rlyeh
+#ExecStart=/usr/bin/timingila -A -u ubus:/var/run/ubus.sock -B libamxb_ubus.so.0.0.0 -R Cthulhu -R Rlyeh
+
+StandardOutput=syslog
+StandardError=syslog
 
 [Install]
 WantedBy=multi-user.target
-
