@@ -10,10 +10,9 @@ LICENSE += "BSD-2-Clause-Patent"
 LIC_FILES_CHKSUM += "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/modules/timingila-cthulhu;protocol=https;nobranch=1 \
-           file://Alias_Fix.patch \
            "
 
-SRCREV = "v0.6.0"
+SRCREV = "v2.0.2"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-prpl-lcm
 

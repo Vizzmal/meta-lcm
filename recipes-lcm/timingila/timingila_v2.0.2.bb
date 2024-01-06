@@ -12,15 +12,17 @@ LIC_FILES_CHKSUM += "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/timingila.git;protocol=https;nobranch=1 \
            ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', 'file://0002-celephais-adapter.patch', '', d)} \
            file://lcm-timingila.service \
-           file://Timingila_makefile.patch \
+	   file://Timingila_makefile.patch \
           "
 
-SRCREV = "v0.7.0"
+SRCREV = "v2.0.2"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-prpl-lcm systemd
 
 COMPONENT = "timingila"
 
+
+DEPENDS += "util-linux"
 DEPENDS += "libamxc"
 DEPENDS += "libamxp"
 DEPENDS += "libamxd"
@@ -28,12 +30,14 @@ DEPENDS += "libamxo"
 DEPENDS += "libamxm"
 DEPENDS += "libsahtrace"
 
+RDEPENDS_${PN} += "util-linux"
 RDEPENDS_${PN} += "libamxc"
 RDEPENDS_${PN} += "libamxp"
 RDEPENDS_${PN} += "libamxd"
 RDEPENDS_${PN} += "libamxo"
 RDEPENDS_${PN} += "libamxm"
 RDEPENDS_${PN} += "libsahtrace"
+
 
 EXTRA_OEMAKE += " CONFIG_SAH_SERVICES_TIMINGILA_INIT_ADAPTERS=y "
 EXTRA_OEMAKE += " CONFIG_SAH_SERVICES_TIMINGILA_ADAPTER_PACKAGER=/usr/lib/timingila-rlyeh/timingila-rlyeh.so "
