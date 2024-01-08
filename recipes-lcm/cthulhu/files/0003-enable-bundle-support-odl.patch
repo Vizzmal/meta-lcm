@@ -1,0 +1,32 @@
+From 3add798cfe1b0e89769f7df9a38eb31705f9326c Mon Sep 17 00:00:00 2001
+From: Sam Talbot <sam.talbot@consult.red>
+Date: Mon, 8 Jan 2024 10:38:46 +0000
+Subject: [PATCH 3/3] Toggle bundle support in config
+
+---
+ odl/cthulhu_config.odl.m4 | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/odl/cthulhu_config.odl.m4 b/odl/cthulhu_config.odl.m4
+index 276130f..35b98ff 100644
+--- a/odl/cthulhu_config.odl.m4
++++ b/odl/cthulhu_config.odl.m4
+@@ -1,13 +1,14 @@
+ %populate {
+     object 'Cthulhu' {
+         object 'Config' {
+-            parameter 'DefaultBackend' = "LIBDIR/cthulhu-lxc/cthulhu-lxc.so";
++            parameter 'DefaultBackend' = "LIBDIR/cthulhu-crun/cthulhu-crun.so";
+             parameter 'ImageLocation' = "LCM_STORAGE_LOCATION/rlyeh/images";
+             parameter 'BlobLocation' = "LCM_STORAGE_LOCATION/rlyeh/blobs";
+             parameter 'BundleLocation' = "LCM_STORAGE_LOCATION/celephais/bundles";
+             parameter 'StorageLocation' = "LCM_STORAGE_LOCATION/cthulhu";
+             parameter 'PluginLocation' = "LIBDIR/amx/cthulhu/plugins";
+             parameter 'UseOverlayFS' = true;
++            parameter 'UseBundles' = true;
+             parameter 'OnboardingFile' = "LCM_STORAGE_LOCATION/cthulhu/cthulhu_onboarded";
+             parameter 'OnboardingLocation' = "/etc/amx/cthulhu/onboard";
+         }
+-- 
+2.25.1
+

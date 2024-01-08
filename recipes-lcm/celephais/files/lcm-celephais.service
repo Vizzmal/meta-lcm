@@ -1,0 +1,11 @@
+[Unit]
+Description=LCM Celephais
+After=ubusd.service lcm-cthulhu.service 
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/celephais -A -u ubus:/var/run/ubus.sock -B /usr/bin/mods/amxb/mod-amxb-ubus.so
+
+[Install]
+WantedBy=multi-user.target
+

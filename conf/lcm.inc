@@ -1,7 +1,6 @@
 IMAGE_INSTALL_append += " amxrt "
 IMAGE_INSTALL_append += " cthulhu "
-IMAGE_INSTALL_append += " ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', '', 'cthulhu-lxc', d)} "
-IMAGE_INSTALL_append += " cthulhu-crun "
+IMAGE_INSTALL_append += " ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', 'cthulhu-crun', 'cthulhu-lxc', d)} "
 IMAGE_INSTALL_append += " libcthulhu "
 IMAGE_INSTALL_append += " ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', 'libcelephais', 'librlyeh', d)} "
 IMAGE_INSTALL_append += " ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', 'celephais', 'rlyeh', d)} "

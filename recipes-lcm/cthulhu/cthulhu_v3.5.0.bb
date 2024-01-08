@@ -7,6 +7,9 @@ SUMMARY = "Prpl LCM application cthulhu."
 DESCRIPTION = "Cthulhu is a container manager that processes images that follow the OCI image spec, and creates containers for different container runtime engines, such as lxc and crun."
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/cthulhu.git;protocol=https;nobranch=1 \
+           file://0001-bundle-support-fixes.patch \
+           file://0002-bundle-support-updates.patch \
+           ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', 'file://0003-enable-bundle-support-odl.patch', '', d)} \
            file://lcm-cthulhu.service \
            "
 

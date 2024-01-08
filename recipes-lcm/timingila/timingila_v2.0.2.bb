@@ -10,6 +10,7 @@ LICENSE += "BSD-2-Clause-Patent"
 LIC_FILES_CHKSUM += "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/timingila.git;protocol=https;nobranch=1 \
+           ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', 'file://0001-celephais-adapter-1.5.patch', '', d)} \
            file://lcm-timingila.service \
           "
 
@@ -36,7 +37,7 @@ RDEPENDS_${PN} += "libsahtrace"
 RDEPENDS_${PN} += "mod-dmproxy"
 
 EXTRA_OEMAKE += " CONFIG_SAH_SERVICES_TIMINGILA_INIT_ADAPTERS=y "
-EXTRA_OEMAKE += " CONFIG_SAH_SERVICES_TIMINGILA_ADAPTER_PACKAGER=/usr/lib/timingila-rlyeh/timingila-rlyeh.so "
+EXTRA_OEMAKE += " CONFIG_SAH_SERVICES_TIMINGILA_ADAPTER_PACKAGER=${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-support', '/usr/lib/timingila-celephais/timingila-celephais.so', '/usr/lib/timingila-rlyeh/timingila-rlyeh.so', d)} "
 EXTRA_OEMAKE += " CONFIG_SAH_SERVICES_TIMINGILA_ADAPTER_CONTAINER=/usr/lib/timingila-cthulhu/timingila-cthulhu.so "
 
 FILES_${PN} += "/usr/lib/amx/timingila/timingila.so"

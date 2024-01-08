@@ -1,10 +1,10 @@
 [Unit]
 Description=LCM Timingila
-After=ubusd.service lcm-cthulhu.service lcm-rlyeh.service network.target
+After=ubusd.service lcm-cthulhu.service lcm-celephais.service network.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/timingila -A -u ubus:/var/run/ubus.sock -B /usr/bin/mods/amxb/mod-amxb-ubus.so -R Cthulhu -R Rlyeh
+ExecStart=/usr/bin/timingila -A -u ubus:/var/run/ubus.sock -B /usr/bin/mods/amxb/mod-amxb-ubus.so -R Cthulhu -R celephais
 
 [Install]
 WantedBy=multi-user.target

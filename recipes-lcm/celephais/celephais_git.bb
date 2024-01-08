@@ -6,7 +6,9 @@ LIC_FILES_CHKSUM += "file://LICENSE;md5=2b4b9871fa75f8b15d1c4c7129674b74"
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/celephais.git;protocol=https;branch=master \
            file://celephais-setup.sh \
-           file://celephais-lcm-start.sh"
+           file://celephais-lcm-start.sh \
+           file://lcm-celephais.service \
+          "
 SRCREV = "f8a040b1ad6311d75761a437675c5b048512faf6"
 S = "${WORKDIR}/git"
 
@@ -40,6 +42,8 @@ do_install_append () {
      install -d -m 0755 ${D}/usr/bin	
      ln -sfr ${D}/usr/bin/amxrt ${D}/usr/bin/celephais
 
+     install -D -m 0644 ${WORKDIR}/lcm-celephais.service ${D}${systemd_unitdir}/system/lcm-celephais.service
+
      install -D -m 0777 ${WORKDIR}/celephais-setup.sh ${D}/home/root/celephais-setup.sh
      install -D -m 0777 ${WORKDIR}/celephais-lcm-start.sh ${D}/home/root/celephais-lcm-start.sh 
 }
@@ -61,3 +65,6 @@ INSANE_SKIP_${PN} += "dev-so"
 FILES_${PN} += "/etc/amx/celephais/celephais.so"
 
 
+SYSTEMD_AUTO_ENABLE = "enable"
+SYSTEMD_SERVICE_${PN} = "lcm-celephais.service"
+FILES_${PN} += "${systemd_unitdir}/system/lcm-celephais.service"
