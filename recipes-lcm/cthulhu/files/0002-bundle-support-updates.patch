@@ -1,0 +1,71 @@
+From 20edadf0fa0154bd948e68d52dda75b49c050aec Mon Sep 17 00:00:00 2001
+From: Sam Talbot <sam.talbot@consult.red>
+Date: Mon, 8 Jan 2024 10:29:51 +0000
+Subject: [PATCH 2/3] Update bundle extraction logic to match lcm v1.5
+
+---
+ include_priv/cthulhu_archive.h | 3 ++-
+ src/cthulhu_archive.c          | 4 ++--
+ src/cthulhu_ctr_create.c       | 4 +++-
+ 3 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/include_priv/cthulhu_archive.h b/include_priv/cthulhu_archive.h
+index 1d84c1b..a243c5f 100644
+--- a/include_priv/cthulhu_archive.h
++++ b/include_priv/cthulhu_archive.h
+@@ -73,7 +73,8 @@ int cthulhu_extract_layer_to_rootfs(image_spec_schema_content_descriptor* conten
+ 
+ int cthulhu_extract_bundle(const char* bundle_name,
+                            const char* storage_location,
+-                           const char* bundle_location);
++                           const char* bundle_location,
++                           const char* container_id);
+ 
+ 
+ #ifdef __cplusplus
+diff --git a/src/cthulhu_archive.c b/src/cthulhu_archive.c
+index 8889c92..2e8520b 100644
+--- a/src/cthulhu_archive.c
++++ b/src/cthulhu_archive.c
+@@ -174,13 +174,13 @@ exit:
+     return r;
+ }
+ 
+-int cthulhu_extract_bundle(const char* bundle_name, const char* storage_location, const char* bundle_location) {
++int cthulhu_extract_bundle(const char* bundle_name, const char* storage_location, const char* bundle_location, const char* container_id) {
+     int retval = -1;
+     amxc_string_t* extract_location = NULL;
+     amxc_string_t* bundle_path = NULL;
+ 
+     amxc_string_new(&extract_location, 0);
+-    amxc_string_setf(extract_location, "%s/%s", storage_location, bundle_name);
++    amxc_string_setf(extract_location, "%s/%s", storage_location, container_id);
+ 
+     amxc_string_new(&bundle_path, 0);
+     amxc_string_setf(bundle_path, "%s/%s.tar", bundle_location, bundle_name);
+diff --git a/src/cthulhu_ctr_create.c b/src/cthulhu_ctr_create.c
+index e9fe062..082e0c7 100644
+--- a/src/cthulhu_ctr_create.c
++++ b/src/cthulhu_ctr_create.c
+@@ -478,6 +478,7 @@ static cthulhu_action_res_t cthulhu_build_container(cthulhu_notif_data_t* notif_
+         when_null_log(amxc_var_add_new_key_cstring_t(extract_params, BUNDLE_NAME, bundle_name), error);
+         when_null_log(amxc_var_add_new_key_cstring_t(extract_params, BUNDLE_EXTRACT_LOCATION, app_data->bundle_extract_location), error);
+         when_null_log(amxc_var_add_new_key_cstring_t(extract_params, BUNDLE_LOCATION, app_data->bundle_location), error);
++        when_null_log(amxc_var_add_new_key_cstring_t(extract_params, CTR_ID, ctr_id), error);
+ 
+         when_failed_log(amxc_var_new(&cb_params), error);
+         when_failed_log(amxc_var_set_type(cb_params, AMXC_VAR_ID_HTABLE), error);
+@@ -780,8 +781,9 @@ static int cthulhu_extract_bundle_wrapper(UNUSED lcm_worker_t* worker, amxc_var_
+     const char* bundle_name = GET_CHAR(var, BUNDLE_NAME);
+     const char* bundle_extract_location = GET_CHAR(var, BUNDLE_EXTRACT_LOCATION);
+     const char* bundle_location = GET_CHAR(var, BUNDLE_LOCATION);
++    const char* ctr_id = GET_CHAR(var, CTR_ID);
+ 
+-    if(cthulhu_extract_bundle(bundle_name, bundle_extract_location, bundle_location) != 0) {
++    if(cthulhu_extract_bundle(bundle_name, bundle_extract_location, bundle_location, ctr_id) != 0) {
+         SAH_TRACEZ_ERROR(ME, "Could not extract bundle %s", bundle_name);
+         goto exit;
+     }
+-- 
+2.25.1
+
