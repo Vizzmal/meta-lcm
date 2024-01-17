@@ -4,8 +4,8 @@ DESCRIPTION = "Contains functions, defines, variables etc. used by the OCI bundl
 LICENSE += "BSD-2-Clause-Patent"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=2b4b9871fa75f8b15d1c4c7129674b74"
 
-SRC_URI = "git://gitlab.com/prpl-foundation/lcm/libraries/libcelephais.git;protocol=https;branch=master"
-SRCREV = "f856de25d536295217673abc9b986c9e5b2d55bc"
+SRC_URI = "git://gitlab.com/prpl-foundation/lcm/libraries/libcelephais.git;protocol=https;nobranch=1"
+SRCREV = "v1.0.0"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-prpl-lcm
 

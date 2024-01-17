@@ -4,12 +4,12 @@ DESCRIPTION = "Celephais is a repository application for OCI bundles for use wit
 LICENSE += "BSD-2-Clause-Patent"
 LIC_FILES_CHKSUM += "file://LICENSE;md5=2b4b9871fa75f8b15d1c4c7129674b74"
 
-SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/celephais.git;protocol=https;branch=master \
+SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/celephais.git;protocol=https;nobranch=1 \
            file://celephais-setup.sh \
            file://celephais-lcm-start.sh \
            file://lcm-celephais.service \
           "
-SRCREV = "f8a040b1ad6311d75761a437675c5b048512faf6"
+SRCREV = "v1.0.0"
 S = "${WORKDIR}/git"
 
 inherit pkgconfig cmake
