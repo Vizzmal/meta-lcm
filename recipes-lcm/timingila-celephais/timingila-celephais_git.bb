@@ -4,8 +4,8 @@ DESCRIPTION = "timingila-celephais is an adapter module for celephais."
 LICENSE += "BSD-2-Clause-Patent"
 LIC_FILES_CHKSUM += "file://LICENSE;md5=2b4b9871fa75f8b15d1c4c7129674b74"
 
-SRC_URI = "git://gitlab.com/prpl-foundation/lcm/modules/timingila-celephais.git;protocol=https;branch=master"
-SRCREV = "4734c6c1f008de04947bb57450e49ad728b0f966"
+SRC_URI = "git://gitlab.com/prpl-foundation/lcm/modules/timingila-celephais.git;protocol=https;nobranch=1"
+SRCREV = "v1.0.0"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-prpl-lcm
 
