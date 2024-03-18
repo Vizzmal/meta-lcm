@@ -20,9 +20,8 @@ EXTRA_OECONF += "--enable-shared"
 DEPENDS += "yajl libcap libseccomp systemd"
 RDEPENDS_${PN} += "yajl libcap libseccomp systemd"
 
-do_configure() {
+do_configure_prepend() {
     ./autogen.sh
-    oe_runconf
 }
 
 do_install_append() {
