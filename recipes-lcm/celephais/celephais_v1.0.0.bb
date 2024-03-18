@@ -10,7 +10,7 @@ SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/celephais.git;proto
 SRCREV = "v1.0.0"
 S = "${WORKDIR}/git"
 
-inherit pkgconfig cmake
+inherit pkgconfig cmake systemd
 
 COMPONENT = "celephais"
 
