@@ -5,8 +5,6 @@ LICENSE += "BSD-2-Clause-Patent"
 LIC_FILES_CHKSUM += "file://LICENSE;md5=2b4b9871fa75f8b15d1c4c7129674b74"
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/celephais.git;protocol=https;nobranch=1 \
-           file://celephais-setup.sh \
-           file://celephais-lcm-start.sh \
            file://lcm-celephais.service \
           "
 SRCREV = "v1.0.0"
@@ -43,9 +41,6 @@ do_install_append () {
      ln -sfr ${D}/usr/bin/amxrt ${D}/usr/bin/celephais
 
      install -D -m 0644 ${WORKDIR}/lcm-celephais.service ${D}${systemd_unitdir}/system/lcm-celephais.service
-
-     install -D -m 0777 ${WORKDIR}/celephais-setup.sh ${D}/home/root/celephais-setup.sh
-     install -D -m 0777 ${WORKDIR}/celephais-lcm-start.sh ${D}/home/root/celephais-lcm-start.sh 
 }
 
 # package allocation goes very awry here. Redo manually
@@ -54,8 +49,6 @@ FILES_${PN} += "/etc/amx/celephais/*.odl"
 FILES_${PN} += "/etc/amx/celephais/celephais${SOLIBS}"
 FILES_${PN} += "/usr/lib/x86_64-linux-gnu/celephais${SOLIBS}"
 FILES_${PN} += "/usr/bin/celephais"
-FILES_${PN} += "/home/root/celephais-setup.sh"
-FILES_${PN} += "/home/root/celephais-lcm-start.sh"
 
 FILES_${PN}-dev = ""
 FILES_${PN}-dev += "/usr/lib/x86_64-linux-gnu/celephais.so"
