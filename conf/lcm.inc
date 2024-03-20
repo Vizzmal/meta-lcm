@@ -10,5 +10,4 @@ IMAGE_INSTALL_append += " ${@bb.utils.contains('DISTRO_FEATURES', 'lcm-bundle-su
 IMAGE_INSTALL_append += " mod-amxb-ubus "
 IMAGE_INSTALL_append += " mod-sahtrace "
 IMAGE_INSTALL_append += " mod-dmproxy "
-IMAGE_INSTALL_append += " ubus "
-
+IMAGE_INSTALL_append += " ubus ubusd "
