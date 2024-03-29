@@ -4,10 +4,10 @@
 # See LICENSE file for more details.
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/modules/cthulhu-lxc.git;protocol=https;nobranch=1 \
-           file://Revert_LCMFT-162_Add_HostObjects.patch \
+           file://HostObject_Reverted.patch \
            " 
 
-SRCREV = "v0.6.0"
+SRCREV = "v0.9.1"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-prpl-lcm
 
@@ -27,6 +27,7 @@ DEPENDS += "libsahtrace"
 DEPENDS += "lxc"
 DEPENDS += "libcthulhu"
 DEPENDS += "yajl"
+DEPENDS += "liblcm"
 
 RDEPENDS_${PN} += "libamxc"
 RDEPENDS_${PN} += "libamxm"
@@ -38,5 +39,6 @@ RDEPENDS_${PN} += "libsahtrace"
 RDEPENDS_${PN} += "lxc"
 RDEPENDS_${PN} += "libcthulhu"
 RDEPENDS_${PN} += "yajl"
+RDEPENDS_${PN} += "liblcm"
 
 FILES_${PN} += "/usr/lib/cthulhu-lxc/cthulhu-lxc.so"

@@ -1,11 +1,17 @@
 [Unit]
 Description=LCM Rlyeh
-After=rbus.service lcm-cthulhu.service 
+Requires=rbus.service lcm-cthulhu.service
+After=lcm-cthulhu.service
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/rlyeh -A -u rbus: -B mod-amxb-rbus.so
+LimitCORE=infinity
+ExecStart=/usr/bin/rlyeh -A -u rbus: -B /usr/bin/mods/amxb/mod-amxb-rbus.so
+#ExecStart=/usr/bin/rlyeh -A -u ubus:/var/run/ubus.sock -B libamxb_ubus.so.0.0.0
+
+StandardOutput=syslog
+StandardError=syslog
+
 
 [Install]
 WantedBy=multi-user.target
-

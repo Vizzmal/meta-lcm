@@ -13,3 +13,4 @@ diff -Naur a/lcm_rbus_datamodel.c b/lcm_rbus_datamodel.c
  
      return NULL;
  }
+

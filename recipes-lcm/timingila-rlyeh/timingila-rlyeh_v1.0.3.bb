@@ -10,9 +10,9 @@ LICENSE += "BSD-2-Clause-Patent"
 LIC_FILES_CHKSUM += "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/modules/timingila-rlyeh.git;protocol=https;nobranch=1 \
-           file://0001-timingila-rlyeh-LIBDIR.patch"
+	  "
 
-SRCREV = "v0.1.4"
+SRCREV = "v1.0.3"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-prpl-lcm
 

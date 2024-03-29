@@ -8,10 +8,9 @@ DESCRIPTION = "Cthulhu is a container manager that processes images that follow 
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/cthulhu.git;protocol=https;nobranch=1 \
            file://lcm-cthulhu.service \
-           file://Cthulhu_odl.patch \
            "
 
-SRCREV = "v0.21.0"
+SRCREV = "v3.5.0"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-prpl-lcm systemd
 
@@ -31,6 +30,7 @@ DEPENDS += "libarchive"
 DEPENDS += "libocispec"
 DEPENDS += "libnl"
 DEPENDS += "yajl"
+DEPENDS += "liblcm"
 
 COMPONENT = "cthulhu"
 
@@ -47,6 +47,7 @@ RDEPENDS_${PN} += "libarchive"
 RDEPENDS_${PN} += "libocispec"
 RDEPENDS_${PN} += "libnl"
 RDEPENDS_${PN} += "yajl"
+RDEPENDS_${PN} += "liblcm"
 
 FILES_${PN} += "/usr/lib/amx/cthulhu/cthulhu.so"
 

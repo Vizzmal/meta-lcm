@@ -12,7 +12,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=6985054d3f2d7dbde00e278406c8cda2"
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/libraries/librlyeh.git;protocol=https;nobranch=1 \ 
            "
 
-SRCREV = "v0.4.26"
+SRCREV = "v1.1.2"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-prpl-lcm
 
