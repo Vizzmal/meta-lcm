@@ -1,0 +1,30 @@
+diff --git a/odl-ambiorix/timingila.odl b/odl-ambiorix/timingila.odl
+index 2c63cd9..1496cb4 100644
+--- a/odl-ambiorix/timingila.odl
++++ b/odl-ambiorix/timingila.odl
+@@ -50,18 +50,18 @@
+ 
+     // persistent storage location
+     rw_data_path = "/etc/config";
+-/// odl = {
+-///     load-dm-events = false,
+-///     dm-save = true,
+-///     dm-save-on-changed = true,
+-///     dm-save-delay = 1000,
+-///     directory = "${storage-path}/odl"
+-/// };
+ 
++    // Bus specific config
+     ubus = {
+         watch-ubus-events = true
+     };
+ 
++    rbus = {
++        translate = {
++            "'SoftwareModules.'" = "Device.SoftwareModules."
++        }
++    };
++
+     // main files
+     definition_file = "${name}_definition.odl";
+     definition_softwaremodules_file = "softwaremodules_definition.odl";
