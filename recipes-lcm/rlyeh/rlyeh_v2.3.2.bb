@@ -14,7 +14,7 @@ SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/rlyeh.git;protocol=
            file://lcm-rlyeh.service \
              "
 
-SRCREV = "v2.3.1"
+SRCREV = "v2.3.2"
 S = "${WORKDIR}/git"
 inherit pkgconfig config-prpl-lcm systemd
 
