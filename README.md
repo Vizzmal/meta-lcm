@@ -1,11 +1,11 @@
 
-## Table of Contents
-
-[[_TOC_]]
-
 # meta-lcm
 External yocto layer for Prpl LCM components.  
 Runs LCM components: cthulhu, rlyeh and timingila
+
+## Table of Contents
+
+[[_TOC_]]
 
 # Prpl LCM versions supported - 3.1.1
 
@@ -26,7 +26,7 @@ List all recipes to verify that the layer is added correctly.
 $ bitbake -s
 ```
 
-## 3. Using Prpl LCM
+## 1. Using Prpl LCM
 
 ### Life Cycle Management (LCM)
 
@@ -1419,7 +1419,7 @@ Device.SoftwareModules.InstallDU(URL = "https://index.docker.io/amd64/alpine:3.1
 ```
 Note: The rbuscli utility does not support adding object argument types within commands. While the rbus API itself supports this feature, it is not currently available in rbuscli
 
-## 4. Future Roadmap features
+## 2. Future Roadmap features
 * Unprivileged Containers
 * ApplicationData - Device.SoftwareModules.ExecEnv.{i}.ApplicationData.{i}.
 * AutoRestart configuration support in InstallDU (partially available)
@@ -1427,7 +1427,7 @@ Note: The rbuscli utility does not support adding object argument types within c
 * cgroup v2 support
 * crun and oci bundle support (ConsultRed contributions)
 
-## 5. Next Steps
+## 3. Next Steps
 - Add obuspa and support for DUStataChange! event and also support async commands (InstallDU, Update(), Uninstall(), etc)
 * Add documentation for NetworkConfig
     * The NetworkConfig feature enables the efficient management of a container's network configuration
