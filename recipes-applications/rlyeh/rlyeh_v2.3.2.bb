@@ -5,7 +5,7 @@ SRCREV = "v2.3.2"
 
 S = "${WORKDIR}/git"
 
-inherit pkgconfig config-ambiorix
+inherit pkgconfig config-ambiorix systemd
 
 SUMMARY = "Rlyeh is the local LCM repository"
 LICENSE += "SAH & BSD-2-Clause-Patent"

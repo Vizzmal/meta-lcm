@@ -1,0 +1,21 @@
+[Unit]
+Description=LCM Timingila
+Requires=rbus.service lcm-cthulhu.service lcm-rlyeh.service
+After=lcm-cthulhu.service
+After=lcm-rlyeh.service
+
+[Service]
+Type=simple
+LimitCORE=infinity
+ExecStart=/usr/bin/timingila
+KillMode=process
+KillSignal=SIGKILL
+TimeoutStopSec=10s
+RestartSec=30
+Restart=always
+
+StandardOutput=syslog
+StandardError=syslog
+
+[Install]
+WantedBy=multi-user.target

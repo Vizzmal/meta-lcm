@@ -5,7 +5,7 @@ SRCREV = "v3.7.6"
 
 S = "${WORKDIR}/git"
 
-inherit pkgconfig config-ambiorix
+inherit pkgconfig config-ambiorix systemd
 
 SUMMARY = "Cthulhu manages the lifecycle of containers"
 LICENSE += "SAH & BSD-2-Clause-Patent"

@@ -1,0 +1,23 @@
+[Unit]
+Description=LCM Cthulhu
+Requires=rbus.service
+After=PsmSsp.service
+
+
+[Service]
+Type=simple
+LimitCORE=infinity
+ExecStartPre=/bin/sh -c 'echo 1 > /sys/fs/cgroup/memory/memory.use_hierarchy'
+ExecStartPre=/bin/sh -c 'echo 1 > /sys/fs/cgroup/cpuset/cgroup.clone_children'
+ExecStart=/usr/bin/cthulhu
+KillMode=mixed
+KillSignal=SIGABRT
+TimeoutStopSec=10s
+RestartSec=30
+Restart=always
+
+StandardOutput=syslog
+StandardError=syslog
+
+[Install]
+WantedBy=multi-user.target
