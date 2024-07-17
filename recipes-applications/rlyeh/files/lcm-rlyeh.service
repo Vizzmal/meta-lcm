@@ -1,0 +1,21 @@
+[Unit]
+Description=LCM Rlyeh
+Requires=rbus.service lcm-cthulhu.service
+After=lcm-cthulhu.service
+
+[Service]
+Type=simple
+LimitCORE=infinity
+ExecStart=/usr/bin/rlyeh
+KillMode=process
+KillSignal=SIGKILL
+TimeoutStopSec=10s
+RestartSec=30
+Restart=always
+
+StandardOutput=syslog
+StandardError=syslog
+
+
+[Install]
+WantedBy=multi-user.target

@@ -5,7 +5,7 @@ SRCREV = "v2.2.0"
 
 S = "${WORKDIR}/git"
 
-inherit pkgconfig config-ambiorix
+inherit pkgconfig config-ambiorix systemd
 
 SUMMARY = "High level LCM component"
 LICENSE += "BSD-2-Clause-Patent & SAH"
