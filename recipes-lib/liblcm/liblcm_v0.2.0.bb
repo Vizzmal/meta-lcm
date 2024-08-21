@@ -1,7 +1,7 @@
 
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/libraries/liblcm.git;protocol=https;nobranch=1"
-SRCREV = "v0.2.0"
+SRCREV = "c156db93c653b7fea654f4d9e2b97f7fbe5cabcc"
 
 S = "${WORKDIR}/git"
 

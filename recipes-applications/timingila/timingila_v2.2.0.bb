@@ -1,7 +1,7 @@
 
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/timingila.git;protocol=https;nobranch=1"
-SRCREV = "v2.2.0"
+SRCREV = "1bcc5970f9cb3039e5e0fca34e9dd1153f724a01"
 
 S = "${WORKDIR}/git"
 
