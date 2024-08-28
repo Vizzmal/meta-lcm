@@ -1,7 +1,7 @@
 
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/libraries/libcthulhu.git;protocol=https;nobranch=1"
-SRCREV = "v0.26.2"
+SRCREV = "f772d5456825eccb42f28f99206414077ec05f2a"
 
 S = "${WORKDIR}/git"
 

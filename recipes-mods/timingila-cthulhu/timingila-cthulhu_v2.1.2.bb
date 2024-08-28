@@ -1,7 +1,7 @@
 
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/modules/timingila-cthulhu.git;protocol=https;nobranch=1"
-SRCREV = "v2.1.2"
+SRCREV = "fac8bd4a1ab297598febba9506374d2278e0fa12"
 
 S = "${WORKDIR}/git"
 

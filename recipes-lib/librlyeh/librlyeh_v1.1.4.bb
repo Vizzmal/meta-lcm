@@ -1,7 +1,7 @@
 
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/libraries/librlyeh.git;protocol=https;nobranch=1"
-SRCREV = "v1.1.4"
+SRCREV = "bf8907d5c6e24ff81b8bbe5a25442f2175425cb5"
 
 S = "${WORKDIR}/git"
 
