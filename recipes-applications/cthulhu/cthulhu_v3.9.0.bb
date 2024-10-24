@@ -16,7 +16,7 @@ S = "${WORKDIR}/git"
 DEPENDS += "libamxc libamxp libamxd libamxo libamxm libamxj libamxb libsahtrace \
             yajl libcthulhu liblcm libarchive libocispec libnl"
 
-RDEPENDS:${PN} += "libamxc libamxp libamxd libamxo libamxm libamxj libamxb libsahtrace \
+RDEPENDS:${PN} += "libamxc libamxp libamxd libamxo libamxm libamxj libamxb libsahtrace amxrt \
                    yajl libcthulhu liblcm libarchive libocispec libnl libnl-route \
                    e2fsprogs e2fsprogs-e2fsck e2fsprogs-resize2fs timingila-cthulhu \
                    syslog-ng"

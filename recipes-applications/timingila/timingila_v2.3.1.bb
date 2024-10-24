@@ -15,7 +15,7 @@ S = "${WORKDIR}/git"
 
 DEPENDS += "libsahtrace libamxc libamxp libamxd libamxo libamxm liblcm util-linux"
 
-RDEPENDS:${PN} += "libsahtrace libamxc libamxp libamxd libamxm libamxo liblcm mod-dmproxy \
+RDEPENDS:${PN} += "libsahtrace libamxc libamxp libamxd libamxm libamxo liblcm mod-dmproxy amxrt \
                    util-linux timingila-cthulhu"
 
 CONFIG_SAH_SERVICES_TIMINGILA_ADAPTER_PACKAGER = "${@bb.utils.contains('DISTRO_FEATURES', 'crun-backend', '/usr/lib/timingila-celephais/timingila-celephais.so', '/usr/lib/timingila-rlyeh/timingila-rlyeh.so', d)}"
