@@ -1,8 +1,7 @@
 [Unit]
 Description=LCM Timingila
-Requires=rbus.service lcm-cthulhu.service lcm-rlyeh.service
-After=lcm-cthulhu.service
-After=lcm-rlyeh.service
+Wants=rbus.service lcm-cthulhu.service lcm-rlyeh.service lcm-celephais.service
+After=lcm-cthulhu.service lcm-rlyeh.service lcm-celephais.service
 
 [Service]
 Type=simple

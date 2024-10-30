@@ -18,7 +18,8 @@ DEPENDS += "libsahtrace libamxc libamxp libamxd libamxo libamxm liblcm util-linu
 RDEPENDS:${PN} += "libsahtrace libamxc libamxp libamxd libamxm libamxo liblcm mod-dmproxy \
                    util-linux timingila-cthulhu"
 
-EXTRA_OEMAKE += " DEFINE_ALL_BOOLEANS=y "
+CONFIG_SAH_SERVICES_TIMINGILA_ADAPTER_PACKAGER = "${@bb.utils.contains('DISTRO_FEATURES', 'crun-backend', '/usr/lib/timingila-celephais/timingila-celephais.so', '/usr/lib/timingila-rlyeh/timingila-rlyeh.so', d)}"
+EXTRA_OEMAKE += " DEFINE_ALL_BOOLEANS=y CONFIG_SAH_SERVICES_TIMINGILA_ADAPTER_PACKAGER=${CONFIG_SAH_SERVICES_TIMINGILA_ADAPTER_PACKAGER}"
 
 SYSTEMD_SERVICE_${PN} = "lcm-timingila.service"
 SYSTEMD_AUTO_ENABLE_${PN} = "enable"

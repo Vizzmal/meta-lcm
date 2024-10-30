@@ -1,0 +1,12 @@
+[Unit]
+Description=LCM Celephais
+Requires=rbus.service lcm-cthulhu.service
+After=rbus.service lcm-cthulhu.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/celephais
+
+[Install]
+WantedBy=multi-user.target
+
