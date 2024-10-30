@@ -1,5 +1,5 @@
-SRC_URI = "git://gitlab.com/prpl-foundation/lcm/modules/cthulhu-crun.git;protocol=https;branch=LCM-806"
-SRCREV = "02642419b11f42d2c0e24a70674f7c5e81999250"
+SRC_URI = "git://gitlab.com/prpl-foundation/lcm/modules/cthulhu-crun.git;protocol=https;nobranch=1"
+SRCREV = "ace3e2414457dc6ebdbebe7630abb2751839ba43"
 S = "${WORKDIR}/git"
 
 inherit config-prpl-lcm
