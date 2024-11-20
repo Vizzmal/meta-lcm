@@ -1,8 +1,9 @@
 SUMMARY = "OCI image and runtime parser"
 DESCRIPTION = "A library for easily parsing of OCI runtime and OCI image files from C, and generate json string from corresponding struct"
-
 LICENSE += ""
 LIC_FILES_CHKSUM += "file://COPYING;md5=4b1c5af6ba5a6cb36708123c05503f3a"
+
+inherit pkgconfig autotools
 
 SRC_URI = "git://github.com/containers/libocispec.git;protocol=http;nobranch=1 \
            file://001-shared_object.patch \
@@ -12,9 +13,7 @@ SRCREV = "46b870958a39547026c5dc9a044951e232ecbd9c"
 
 SRC_URI[image-spec.sha256sum] = "b60fba7fe7b81a92d5fa2bf60ff9523e9024ecb67a899fb822e36c0392a5b7aa"
 SRC_URI[runtime-spec.sha256sum] = "8b941f5458f63ee179cd226176310c04864e656fb708d23151a05f7e80513f26"
-
 S = "${WORKDIR}/git"
-inherit pkgconfig autotools
 
 COMPONENT = "libocispec"
 
