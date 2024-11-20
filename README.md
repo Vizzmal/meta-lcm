@@ -1,13 +1,13 @@
 
 # meta-lcm
 External yocto layer for Prpl LCM components.  
-Runs LCM components: cthulhu, rlyeh and timingila
+Runs LCM components: cthulhu, timingila and one of rlyeh or celephais
 
 ## Table of Contents
 
 [[_TOC_]]
 
-# Prpl LCM versions supported - 3.1.1
+# Prpl LCM versions supported - 3.6.0
 
 ### Dependencies
 The components in this layer depend on various Ambiorix libraries and components. These recipes are available in the meta-amx layer:
@@ -45,7 +45,7 @@ An LCM agent is responsible for ensuring Life Cycle Management within the home d
 
 An LCM backend is responsible for driving the LCM agent remotely through standard APIs.
 
-In prpl ecosystem offers an open-source implementation of the LCM agent. The LCM agent achieves its objectives of managing modular service by utilizing OCI images as packages and Linux containers as containers for services. Comprising various applications, modules, and plugins, the LCM agent incorporates core functionalities named Timingila, Rlyeh, and Cthulhu.
+In prpl ecosystem offers an open-source implementation of the LCM agent. The LCM agent achieves its objectives of managing modular service by utilizing OCI images or OCI bundles as packages and Linux containers (lxc) or crun as containers for services. Comprising various applications, modules, and plugins, the LCM agent incorporates core functionalities named Timingila, Rlyeh, Celephais and Cthulhu.
 
 ### Overview of the Prpl LCM agent
 The implementation of the LCM agent can by found on gitlab-lcm (https://gitlab.com/prpl-foundation/lcm).  
@@ -59,7 +59,7 @@ The different components are divided over a set of sub-directories.
 #### Timingila
 Within the LCM agent, Timingila assumes a main role as a component responsible for implementing the standard LCM APIs defined by the Broadband Forum TR-181, specifically the SoftwareModules section. By adhering to these standard APIs, Timingila ensures compatibility and interoperability within the LCM ecosystem (i.e the backend controlling the LCM agent)
 
-To achieve this, Timingila leverages dedicated dynamic modules that establish the interface between the LCM agent's higher layers and its lower layers, namely Rlyeh and Cthulhu. These dynamic modules are designed to handle the implementation of underlying technologies, serving as the bridge between the LCM APIs and the specific lower-level components.
+To achieve this, Timingila leverages dedicated dynamic modules that establish the interface between the LCM agent's higher layers (Rlyeh or Celephais) and its lower layers (Cthulhu). These dynamic modules are designed to handle the implementation of underlying technologies, serving as the bridge between the LCM APIs and the specific lower-level components.
 
 By employing dedicated dynamic modules, Timingila facilitates seamless communication and interaction with the lower layers, enabling the LCM agent to effectively manage various technologies and integrate them within the broader system. This modular approach enhances flexibility, scalability, and adaptability, allowing the LCM agent to accommodate diverse underlying technologies while maintaining a standardized interface defined by the TR-181 LCM APIs.
 
@@ -73,6 +73,11 @@ By utilizing libcurl, Rlyeh gains the ability to establish network connections, 
 Additionally, Rlyeh relies on libocispec to implement its core functionalities. libocispec provides the necessary tools and mechanisms to handle various aspects of OCI images, including parsing image specifications, validating image configurations, and performing essential operations such as version management and image removal.
 
 Through the combined utilization of libcurl and libocispec, Rlyeh ensures robust management and manipulation of OCI images, enabling seamless integration into the broader system architecture.
+
+
+
+#### Celephais
+Celephais packager application  handles the download and management of OCI bundles, along with associated adaptor and support libraries, timingila-celephais and libcelephais respectively. It is an alternative to Rlyeh for working with OCI bundles instead of OCI images.
 
 
 
@@ -98,8 +103,24 @@ A Sandbox may also provide persistent storage in the form of a filesystem image,
 
 Sandboxes can be nested: typically the outermost layer(s) will correspond to Execution Environment(s) in the TR-181 Data Model, while the innermost Sandboxes will each correspond to a single container (Execution Unit).
 
-The Prpl LCM system is highly configurable and a number of modules exist for different container technologies i.e. cthulhu-lxc and cthulhu-crun (under development) and for bus systems i.e. ubus and rbus.
 
+
+#### Configuration
+The Prpl LCM system is highly configurable and a number of modules exist for different container technologies i.e. cthulhu-lxc and cthulhu-crun and for bus systems i.e. ubus and rbus.
+
+By default prplLCM on RDK-B is built with support for OCI images and lxc runtime. The decision is based on enabled `DISTRO_FEATURES`. In order to switch to OCI bundles and crun runtime change:
+
+```bash
+DISTRO_FEATURES_append = " lcm-images lxc-backend "
+```
+into
+```bash
+DISTRO_FEATURES_append = " lcm-bundles crun-backend "
+```
+
+
+
+#### Examples
 This section assumes that you are using cthulhu, rlyeh, timingila, cthulhu-lxc, and amxb-rbus and amxb-ubus.
 
 This section also assumes that you do not care about which container is used, it uses an Alpine container from docker as an example, any OCI compliant container should work, but some may require different settings or have different behaviors (e.g. may run and then exit) which this section will not cover.

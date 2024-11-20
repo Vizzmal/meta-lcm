@@ -13,7 +13,7 @@ S = "${WORKDIR}/git"
 
 DEPENDS += "libamxc libamxp libamxd libamxo libamxm liblcm libsahtrace librlyeh"
 
-RDEPENDS:${PN} += "libamxc libamxp libamxd libamxo libamxm libsahtrace librlyeh \
+RDEPENDS:${PN} += "libamxc libamxp libamxd libamxo libamxm libsahtrace amxrt librlyeh \
                    timingila-rlyeh curl (>= 7.8)"
 
 TARGET_LDFLAGS += " -lcurl "
