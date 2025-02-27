@@ -20,6 +20,8 @@ do_install_append () {
      ln -sfr ${D}/usr/bin/amxrt ${D}/usr/bin/celephais
 
      install -D -m 0644 ${WORKDIR}/lcm-celephais.service ${D}${systemd_unitdir}/system/lcm-celephais.service
+     rm -rf ${D}/usr/lib/x86_64-linux-gnu
+     rm -r ${D}/usr/lib/
 }
 
 SYSTEMD_AUTO_ENABLE = "enable"

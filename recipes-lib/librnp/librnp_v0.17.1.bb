@@ -2,7 +2,7 @@ SUMMARY = "RNP: high performance C++ OpenPGP library"
 LICENSE += "BSD-2"
 LIC_FILES_CHKSUM += "file://LICENSE.md;md5=d0efcdabf952630ab29ace9485a2e61d"
 
-inherit cmake
+inherit cmake pkgconfig
 
 SRC_URI = "git://github.com/rnpgp/rnp.git;protocol=https;nobranch=1"
 SRCREV = "2e249423d617cf91714624a76bfe4ff613b41ac4"
