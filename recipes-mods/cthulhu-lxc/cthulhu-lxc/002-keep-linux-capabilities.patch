@@ -1,0 +1,29 @@
+From: Nabil BIZID <nabil.bizid@softathome.com>
+Subject: [PATCH] lxc: keep Linux capabilities in container
+
+This patch prevents Linux capabilities from being dropped when the
+container starts.
+
+Since prpl LCM 4.2.0, with the introduction of capabilities management
+(FEAT-23), containers lose all Linux capabilities by default unless
+specific capabilities are explicitly requested via RequiredUserRoles.
+However, in RDK-B there is no Device.Users.Rules in the data model, so
+capabilities cannot be passed during InstallDU(). As a result, the root
+user inside a container would no longer have the capabilities it had
+prior to FEAT-23.
+
+diff --git a/src/cthulhu_lxc_main.c b/src/cthulhu_lxc_main.c
+index c3a8733..1fb0683 100644
+--- a/src/cthulhu_lxc_main.c
++++ b/src/cthulhu_lxc_main.c
+@@ -564,9 +564,7 @@ static int lxc_start(UNUSED const char* function_name, amxc_var_t* args, amxc_va
+             amxc_string_clean(&caps);
+         } else {
+             // remove all capabilities if none are requested
+-            SAH_TRACEZ_INFO(ME, "All capabilities will be removed, since none are defined");
+-            CHECK_FALSE_LOG(INFO, c->set_config_item(c, "lxc.cap.keep", "none"), ,
+-                            "Could not set config flag lxc.cap.keep");
++            SAH_TRACEZ_WARNING(ME, "No capabilities are defined -> keeping them all");
+         }
+ 
+         // EnvironmentVariables
