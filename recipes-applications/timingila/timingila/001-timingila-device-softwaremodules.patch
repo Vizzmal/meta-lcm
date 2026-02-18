@@ -1,18 +1,10 @@
-diff --git a/odl-ambiorix/timingila.odl b/odl-ambiorix/timingila.odl
-index 2c63cd9..1496cb4 100644
---- a/odl-ambiorix/timingila.odl
-+++ b/odl-ambiorix/timingila.odl
-@@ -50,18 +50,18 @@
- 
-     // persistent storage location
-     rw_data_path = "/etc/config";
--/// odl = {
--///     load-dm-events = false,
--///     dm-save = true,
--///     dm-save-on-changed = true,
--///     dm-save-delay = 1000,
--///     directory = "${storage-path}/odl"
--/// };
+diff --git a/odl/timingila.odl b/odl/timingila.odl
+index 9983594..8c7b916 100644
+--- a/odl/timingila.odl
++++ b/odl/timingila.odl
+@@ -60,10 +60,17 @@
+ ///     directory = "${storage-path}/odl"
+ /// };
  
 +    // Bus specific config
      ubus = {

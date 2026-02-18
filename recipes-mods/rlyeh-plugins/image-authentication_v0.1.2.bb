@@ -1,11 +1,11 @@
 SUMMARY = "Rlyeh image authentication plugin"
 LICENSE += "BSD-2-Clause-Patent"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=cd9db409406fd4c7234d852479547016"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=f8eaa5ae328592b1346db42ce2936d90"
 
 inherit config-prpl-lcm
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/plugins/rlyeh/image-authentication.git;protocol=https;nobranch=1" 
-SRCREV = "0ed10225b7dc107f14bee32bbd6fa81ac4d35292"
+SRCREV = "28eefa1fb442ca98f84992bb435e380e375adebb"
 S = "${WORKDIR}/git"
 
 DEPENDS += "libamxc libamxm libamxp libamxd libamxo libamxb libsahtrace libcthulhu liblcm librnp librlyeh"
