@@ -8,7 +8,7 @@ inherit pkgconfig systemd config-prpl-lcm
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/rlyeh.git;protocol=https;nobranch=1 \
            file://lcm-rlyeh.service"
-SRCREV = "04bbf938837bcb8c2ebedd4df76db6a53ae3a6b1"
+SRCREV = "a8d810bbb600477518d08b23efe8e03dbf91d0ce"
 S = "${WORKDIR}/git"
 
 DEPENDS += "libamxc libamxp libamxd libamxo libamxm liblcm libsahtrace librlyeh"
