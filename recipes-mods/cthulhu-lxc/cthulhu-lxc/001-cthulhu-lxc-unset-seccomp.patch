@@ -1,0 +1,13 @@
+diff --git a/config/default.conf b/config/default.conf
+index 7e952e7..3004e1b 100644
+--- a/config/default.conf
++++ b/config/default.conf
+@@ -17,7 +17,7 @@ lxc.autodev = 0
+ 
+ # Blacklist some syscalls which are not safe in privileged
+ # containers
+-lxc.seccomp.profile = /etc/amx/cthulhu-lxc/common.seccomp
++# lxc.seccomp.profile = /etc/amx/cthulhu-lxc/common.seccomp
+ 
+ # Use SIGTERM in place of SIGPWR for shutdown
+ lxc.signal.halt = SIGTERM

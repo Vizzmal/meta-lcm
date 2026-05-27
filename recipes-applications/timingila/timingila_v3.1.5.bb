@@ -2,14 +2,14 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
 SUMMARY = "High level LCM component"
 LICENSE += "BSD-2-Clause-Patent & SAH"
-LIC_FILES_CHKSUM += "file://LICENSE;md5=cd9db409406fd4c7234d852479547016"
+LIC_FILES_CHKSUM += "file://LICENSE;md5=f8eaa5ae328592b1346db42ce2936d90"
 
 inherit pkgconfig config-prpl-lcm systemd
 
 SRC_URI = "git://gitlab.com/prpl-foundation/lcm/applications/timingila.git;protocol=https;nobranch=1 \
            file://001-timingila-device-softwaremodules.patch \
            file://lcm-timingila.service"
-SRCREV = "bc97431bde0832a317eb1f8ba985866aac33dc73"
+SRCREV = "8984625e233a9f1fb428a922ba38643e2472d65b"
 
 S = "${WORKDIR}/git"
 
